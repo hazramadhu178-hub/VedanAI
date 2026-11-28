@@ -108,19 +108,19 @@ router.post("/", async (req, res) => {
             subject: `New VedanAI Inquiry - ${service.trim()}`,
 
             text: `
-NEW VEDANAI CONTACT INQUIRY
+                NEW VEDANAI CONTACT INQUIRY
 
-Source: ${formSource}
+                Source: ${formSource}
 
-Name: ${name.trim()}
-Email: ${email.trim()}
-Company: ${company?.trim() || "Not provided"}
-Phone: ${phone?.trim() || "Not provided"}
+                Name: ${name.trim()}
+                Email: ${email.trim()}
+                Company: ${company?.trim() || "Not provided"}
+                Phone: ${phone?.trim() || "Not provided"}
 
-Selected Service: ${service.trim()}
+                Selected Service: ${service.trim()}
 
-Message:
-${message.trim()}
+                Message:
+                ${message.trim()}
             `,
         });
 

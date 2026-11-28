@@ -13,6 +13,13 @@ const emailFrom = process.env.EMAIL_FROM?.trim();
 
 const resend = resendApiKey ? new Resend(resendApiKey) : null;
 
+// TEMPORARY DEBUGGING
+console.log("Resend Configuration:", {
+    apiKeyLoaded: Boolean(resendApiKey),
+    emailToLoaded: Boolean(emailTo),
+    emailFromLoaded: Boolean(emailFrom),
+});
+
 // POST /api/contact
 router.post("/", async (req, res) => {
     if (!resend || !emailTo || !emailFrom) {

@@ -6,7 +6,10 @@ const app = express();
 const port = Number(process.env.PORT) || 5001;
 
 app.use(cors({
-    origin: "https://vedanai.pages.dev",
+    origin: [
+        "https://vedanai.pages.dev",
+        "http://localhost:5173",
+    ],
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"]
 }));

@@ -15,6 +15,9 @@ const transporter =
     emailUser && emailPass && emailTo
         ? nodemailer.createTransport({
             service: "gmail",
+            connectionTimeout: 15000,
+            greetingTimeout: 10000,
+            socketTimeout: 30000,
             auth: {
                 user: emailUser,
                 pass: emailPass,

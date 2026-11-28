@@ -1,33 +1,21 @@
 
 import express from "express";
-import nodemailer from "nodemailer";
+import { Resend } from "resend";
 import dotenv from "dotenv";
 
 dotenv.config();
 
 const router = express.Router();
 
-const emailUser = process.env.EMAIL_USER?.trim();
-const emailPass = process.env.EMAIL_PASS?.replace(/\s+/g, "");
+const resendApiKey = process.env.RESEND_API_KEY?.trim();
 const emailTo = process.env.EMAIL_TO?.trim();
+const emailFrom = process.env.EMAIL_FROM?.trim();
 
-const transporter =
-    emailUser && emailPass && emailTo
-        ? nodemailer.createTransport({
-            service: "gmail",
-            connectionTimeout: 15000,
-            greetingTimeout: 10000,
-            socketTimeout: 30000,
-            auth: {
-                user: emailUser,
-                pass: emailPass,
-            },
-        })
-        : null;
+const resend = resendApiKey ? new Resend(resendApiKey) : null;
 
 // POST /api/contact
 router.post("/", async (req, res) => {
-    if (!transporter || !emailTo) {
+    if (!resend || !emailTo || !emailFrom) {
         console.error("Contact email is not configured.");
 
         return res.status(503).json({
@@ -104,10 +92,10 @@ router.post("/", async (req, res) => {
         const formSource =
             source === "Home Page" ? "Home Page" : "Contact Page";
 
-        // Send email
-        await transporter.sendMail({
-            from: emailUser,
-            to: emailTo,
+        // Send email using Resend API
+        const { data, error } = await resend.emails.send({
+            from: emailFrom,
+            to: [emailTo],
             replyTo: email.trim(),
 
             subject: `New VedanAI Inquiry - ${service.trim()}`,
@@ -129,13 +117,24 @@ ${message.trim()}
             `,
         });
 
+        if (error) {
+            console.error("Resend Error:", error);
+
+            return res.status(500).json({
+                success: false,
+                message: "Unable to send your inquiry. Please try again.",
+            });
+        }
+
+        console.log("Contact email sent successfully:", data?.id);
+
         return res.status(200).json({
             success: true,
             message: "Your inquiry has been sent successfully!",
         });
 
     } catch (error) {
-        console.error("Nodemailer Error:", error);
+        console.error("Resend Error:", error);
 
         return res.status(500).json({
             success: false,

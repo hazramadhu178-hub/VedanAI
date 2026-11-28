@@ -5,20 +5,37 @@ const API_URL = (
 ).replace(/\/$/, "");
 
 export const submitContact = async (formData, source) => {
-    const response = await fetch(`${API_URL}/api/contact`, {
-        method: "POST",
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 90000);
+    let response;
+    let responseBody;
 
-        headers: {
-            "Content-Type": "application/json",
-        },
+    try {
+        response = await fetch(`${API_URL}/api/contact`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                ...formData,
+                source,
+            }),
+            signal: controller.signal,
+        });
 
-        body: JSON.stringify({
-            ...formData,
-            source,
-        }),
-    });
+        responseBody = await response.text();
+    } catch (error) {
+        if (error.name === "AbortError") {
+            throw new Error(
+                "The request timed out. Please try again or email hello@vedanai.com."
+            );
+        }
 
-    const responseBody = await response.text();
+        throw error;
+    } finally {
+        clearTimeout(timeoutId);
+    }
+
     let result = {};
 
     if (responseBody) {

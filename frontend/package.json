@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "concurrently -k -n api,web \"npm run dev:backend\" \"vite\"",
     "dev:backend": "npm run dev --prefix ../backend",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender-routes.js",
     "preview": "vite preview"
   },
   "dependencies": {

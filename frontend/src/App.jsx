@@ -7,6 +7,7 @@ import AeroBackground from "./components/AeroBackground.jsx";
 import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
 import { services, servicesBySlug } from "./serviceCatalog.js";
+import { getCanonicalUrl, getMetadataForPath } from "./routeMetadata.js";
 
 const AboutPage = lazy(() => import("./pages/AboutPage.jsx"));
 const ContactPage = lazy(() => import("./pages/ContactPage.jsx"));
@@ -14,39 +15,6 @@ const HomePage = lazy(() => import("./pages/HomePage.jsx"));
 const ProjectsPage = lazy(() => import("./pages/ProjectsPage.jsx"));
 const ServicesPage = lazy(() => import("./pages/ServicesPage.jsx"));
 const ServiceDetailPage = lazy(() => import("./pages/ServiceDetailPage.jsx"));
-
-const pageMetadata = {
-  home: {
-    title: "VedanAI | Web Development, Backend & SEO",
-    description:
-      "VedanAI provides web development, backend engineering, static website design, and technical SEO services.",
-    path: "/",
-  },
-  about: {
-    title: "About VedanAI | Software Development Studio",
-    description:
-      "Learn about VedanAI's web development, backend engineering, and technical SEO services and project approach.",
-    path: "/about",
-  },
-  services: {
-    title: "Web Development, Backend & SEO Services | VedanAI",
-    description:
-      "Explore VedanAI's web development, static website design, backend development, and technical SEO services.",
-    path: "/services",
-  },
-  projects: {
-    title: "Illustrative Software Project Concepts | VedanAI",
-    description:
-      "Browse illustrative website, backend, commerce, and SEO project concepts. These examples are not published client case studies.",
-    path: "/projects",
-  },
-  contact: {
-    title: "Contact VedanAI | Start a Software Project",
-    description:
-      "Contact VedanAI about web development, backend engineering, static website design, or technical SEO.",
-    path: "/contact",
-  },
-};
 
 const organizationId = "https://vedanai.pages.dev/#organization";
 
@@ -70,16 +38,13 @@ export default function App() {
   }[pathname] || (service ? "services" : "home");
 
   useEffect(() => {
-    const metadata = service
-      ? { ...service, title: service.metaTitle }
-      : pageMetadata[page];
+    const metadata = getMetadataForPath(pathname);
     document.title = metadata.title;
     document.querySelector('meta[name="description"]').setAttribute(
       "content",
       metadata.description
     );
-    const canonicalPath = service ? `/services/${service.slug}` : metadata.path;
-    const canonicalUrl = new URL(canonicalPath, "https://vedanai.pages.dev").href;
+    const canonicalUrl = getCanonicalUrl(pathname);
     document.querySelector('link[rel="canonical"]').setAttribute("href", canonicalUrl);
     document.querySelector('meta[property="og:title"]').setAttribute("content", metadata.title);
     document.querySelector('meta[property="og:description"]').setAttribute("content", metadata.description);

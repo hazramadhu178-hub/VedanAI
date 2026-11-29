@@ -27,7 +27,7 @@ function replaceTagAttribute(html, selector, attribute, value) {
     throw new Error(`Could not find ${selector.tag} with ${selector.attribute}="${selector.value}"`);
   }
 
-  const attributePattern = new RegExp(`\\b${attribute}=(["'])[^"']*\\1`, "i");
+  const attributePattern = new RegExp(`\\b${attribute}=(["'])(.*?)\\1`, "i");
 
   if (!attributePattern.test(tag)) {
     throw new Error(`Could not find ${attribute} attribute on ${selector.tag}`);
@@ -70,6 +70,18 @@ function renderMetadata(html, route) {
     "content",
     canonicalUrl
   );
+  html = replaceTagAttribute(
+    html,
+    { tag: "meta", attribute: "property", value: "og:type" },
+    "content",
+    metadata.ogType
+  );
+  html = replaceTagAttribute(
+    html,
+    { tag: "meta", attribute: "property", value: "og:image" },
+    "content",
+    metadata.ogImage
+  );
 
   for (const name of ["twitter:title", "twitter:description"]) {
     html = replaceTagAttribute(
@@ -79,6 +91,18 @@ function renderMetadata(html, route) {
       name === "twitter:title" ? metadata.title : metadata.description
     );
   }
+  html = replaceTagAttribute(
+    html,
+    { tag: "meta", attribute: "name", value: "twitter:card" },
+    "content",
+    metadata.twitterCard
+  );
+  html = replaceTagAttribute(
+    html,
+    { tag: "meta", attribute: "name", value: "twitter:image" },
+    "content",
+    metadata.twitterImage
+  );
 
   return html;
 }

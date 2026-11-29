@@ -1,6 +1,14 @@
 import { servicesBySlug } from "./serviceCatalog.js";
 
 const siteUrl = "https://vedanai.pages.dev";
+const socialImageUrl = `${siteUrl}/images/hero-hands.webp`;
+
+const socialMetadata = {
+  ogType: "website",
+  ogImage: socialImageUrl,
+  twitterCard: "summary_large_image",
+  twitterImage: socialImageUrl,
+};
 
 export const pageMetadata = {
   home: {
@@ -56,6 +64,7 @@ export function getMetadataForPath(pathname) {
       title: service.metaTitle,
       description: service.description,
       path: `/services/${service.slug}`,
+      ...socialMetadata,
     };
   }
 
@@ -67,7 +76,10 @@ export function getMetadataForPath(pathname) {
     "/contact": pageMetadata.contact,
   };
 
-  return metadataByPath[path] || pageMetadata.home;
+  return {
+    ...(metadataByPath[path] || pageMetadata.home),
+    ...socialMetadata,
+  };
 }
 
 export function getCanonicalUrl(pathname) {

@@ -49,8 +49,12 @@ export default function App() {
     document.querySelector('meta[property="og:title"]').setAttribute("content", metadata.title);
     document.querySelector('meta[property="og:description"]').setAttribute("content", metadata.description);
     document.querySelector('meta[property="og:url"]').setAttribute("content", canonicalUrl);
+    document.querySelector('meta[property="og:type"]').setAttribute("content", metadata.ogType);
+    document.querySelector('meta[property="og:image"]').setAttribute("content", metadata.ogImage);
+    document.querySelector('meta[name="twitter:card"]').setAttribute("content", metadata.twitterCard);
     document.querySelector('meta[name="twitter:title"]').setAttribute("content", metadata.title);
     document.querySelector('meta[name="twitter:description"]').setAttribute("content", metadata.description);
+    document.querySelector('meta[name="twitter:image"]').setAttribute("content", metadata.twitterImage);
   }, [page, service]);
 
   useEffect(() => {

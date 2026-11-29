@@ -51,6 +51,7 @@ export default function App() {
     document.querySelector('meta[property="og:url"]').setAttribute("content", canonicalUrl);
     document.querySelector('meta[property="og:type"]').setAttribute("content", metadata.ogType);
     document.querySelector('meta[property="og:image"]').setAttribute("content", metadata.ogImage);
+    document.querySelector('meta[property="og:image:alt"]').setAttribute("content", metadata.ogImageAlt);
     document.querySelector('meta[name="twitter:card"]').setAttribute("content", metadata.twitterCard);
     document.querySelector('meta[name="twitter:title"]').setAttribute("content", metadata.title);
     document.querySelector('meta[name="twitter:description"]').setAttribute("content", metadata.description);

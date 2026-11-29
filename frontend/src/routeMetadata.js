@@ -6,6 +6,7 @@ const socialImageUrl = `${siteUrl}/images/hero-hands.webp`;
 const socialMetadata = {
   ogType: "website",
   ogImage: socialImageUrl,
+  ogImageAlt: "A metallic robotic hand and a human hand reaching toward each other",
   twitterCard: "summary_large_image",
   twitterImage: socialImageUrl,
 };

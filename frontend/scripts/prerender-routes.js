@@ -82,6 +82,12 @@ function renderMetadata(html, route) {
     "content",
     metadata.ogImage
   );
+  html = replaceTagAttribute(
+    html,
+    { tag: "meta", attribute: "property", value: "og:image:alt" },
+    "content",
+    metadata.ogImageAlt
+  );
 
   for (const name of ["twitter:title", "twitter:description"]) {
     html = replaceTagAttribute(

@@ -15,6 +15,8 @@ const HomePage = lazy(() => import("./pages/HomePage.jsx"));
 const ProjectsPage = lazy(() => import("./pages/ProjectsPage.jsx"));
 const ServicesPage = lazy(() => import("./pages/ServicesPage.jsx"));
 const ServiceDetailPage = lazy(() => import("./pages/ServiceDetailPage.jsx"));
+const TermsPage = lazy(() => import("./pages/TermsPage.jsx"));
+const PrivacyPage = lazy(() => import("./pages/PrivacyPage.jsx"));
 
 const organizationId = "https://vedanai.pages.dev/#organization";
 
@@ -35,6 +37,8 @@ export default function App() {
     "/services": "services",
     "/projects": "projects",
     "/contact": "contact",
+    "/terms-and-conditions": "terms",
+    "/privacy-policy": "privacy",
   }[pathname] || (service ? "services" : "home");
 
   useEffect(() => {
@@ -243,6 +247,8 @@ export default function App() {
               <Route path="/services/:slug" element={<ServiceDetailPage />} />
               <Route path="/projects" element={<ProjectsPage />} />
               <Route path="/contact" element={<ContactPage />} />
+              <Route path="/terms-and-conditions" element={<TermsPage />} />
+              <Route path="/privacy-policy" element={<PrivacyPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </main>

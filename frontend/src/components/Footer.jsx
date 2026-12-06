@@ -10,6 +10,8 @@ const columns = [
       { label: "Our services", to: "/services" },
       { label: "Our projects", to: "/projects" },
       { label: "Latest news", to: "/#news" },
+      { label: "Terms and Conditions", to: "/terms-and-conditions" },
+      { label: "Privacy Policy", to: "/privacy-policy" },
     ],
   },
   {

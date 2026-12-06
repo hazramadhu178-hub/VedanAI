@@ -42,6 +42,18 @@ export const pageMetadata = {
       "Contact VedanAI about web development, backend engineering, static website design, or technical SEO.",
     path: "/contact",
   },
+  terms: {
+    title: "Terms and Conditions | VedanAI",
+    description:
+      "Read the Terms and Conditions governing access to and use of the VedanAI website and services.",
+    path: "/terms-and-conditions",
+  },
+  privacy: {
+    title: "Privacy Policy | VedanAI",
+    description:
+      "Learn how VedanAI collects, uses, stores, and protects information when you visit our website or use our services.",
+    path: "/privacy-policy",
+  },
 };
 
 export const publicRoutes = [
@@ -51,6 +63,8 @@ export const publicRoutes = [
   ...Object.keys(servicesBySlug).map((slug) => `/services/${slug}`),
   "/projects",
   "/contact",
+  "/terms-and-conditions",
+  "/privacy-policy",
 ];
 
 export function getMetadataForPath(pathname) {
@@ -75,6 +89,8 @@ export function getMetadataForPath(pathname) {
     "/services": pageMetadata.services,
     "/projects": pageMetadata.projects,
     "/contact": pageMetadata.contact,
+    "/terms-and-conditions": pageMetadata.terms,
+    "/privacy-policy": pageMetadata.privacy,
   };
 
   return {

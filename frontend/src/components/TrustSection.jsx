@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { SectionLabel } from "./Shared.jsx";
-import { submitContact } from "../utils/submitContact.js";
+import { submitContact } from "../services/api.js";
 
 export default function TrustSection() {
   const [formStatus, setFormStatus] = useState("");

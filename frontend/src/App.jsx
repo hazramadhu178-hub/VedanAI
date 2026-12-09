@@ -17,6 +17,11 @@ const ServicesPage = lazy(() => import("./pages/ServicesPage.jsx"));
 const ServiceDetailPage = lazy(() => import("./pages/ServiceDetailPage.jsx"));
 const TermsPage = lazy(() => import("./pages/TermsPage.jsx"));
 const PrivacyPage = lazy(() => import("./pages/PrivacyPage.jsx"));
+const AdminPanel = lazy(() =>
+  import("./admin/AdminPanel.jsx").then((module) => ({
+    default: module.AdminPanel,
+  }))
+);
 
 const organizationId = "https://vedanai.pages.dev/#organization";
 
@@ -27,6 +32,7 @@ export default function App() {
   const finishLoading = useCallback(() => setLoading(false), []);
 
   const pathname = location.pathname.replace(/\/+$/, "") || "/";
+  const isAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/");
   const serviceSlug = pathname.startsWith("/services/")
     ? pathname.slice("/services/".length)
     : "";
@@ -224,6 +230,17 @@ export default function App() {
 
     return () => viewportObserver.disconnect();
   }, [page]);
+
+  if (isAdminRoute) {
+    return (
+      <Suspense fallback={null}>
+        <Routes>
+          <Route path="/admin" element={<AdminPanel />} />
+          <Route path="/admin/*" element={<AdminPanel />} />
+        </Routes>
+      </Suspense>
+    );
+  }
 
   return (
     <>

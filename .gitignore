@@ -32,6 +32,8 @@ Thumbs.db
 # Local tools and caches
 .nobubble-review/
 .cache/
+**/.vercel/
+**/.wrangler/
 **/.vite/
 **/.parcel-cache/
 *.tsbuildinfo

@@ -1,0 +1,81 @@
+/*
+ * Admin panel styles — self-contained.
+ *
+ * Requires Tailwind CSS v4 to be set up in the host project
+ * (`@import "tailwindcss";` in your main CSS file). This file only adds the
+ * fonts and the few custom classes that Tailwind utilities can't express.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pacifico&family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap');
+
+/* Scoped to the admin panel — does NOT touch <body> or the rest of your app */
+.admin-root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-architect-logo {
+  font-family: 'Pacifico', cursive;
+}
+
+/* ArchitectUI Signature Shadows */
+.architect-header-shadow {
+  box-shadow:
+    0 0.46875rem 2.1875rem rgba(4, 9, 20, 0.03),
+    0 0.9375rem 1.40625rem rgba(4, 9, 20, 0.03),
+    0 0.25rem 0.53125rem rgba(4, 9, 20, 0.05),
+    0 0.125rem 0.1875rem rgba(4, 9, 20, 0.03);
+}
+
+.architect-sidebar-shadow {
+  box-shadow: 7px 0 60px rgba(0, 0, 0, 0.05);
+}
+
+.architect-card-shadow {
+  box-shadow:
+    0 0.46875rem 2.1875rem rgba(4, 9, 20, 0.03),
+    0 0.9375rem 1.40625rem rgba(4, 9, 20, 0.03),
+    0 0.25rem 0.53125rem rgba(4, 9, 20, 0.05),
+    0 0.125rem 0.1875rem rgba(4, 9, 20, 0.03);
+}
+
+.architect-inner-chart-shadow {
+  box-shadow:
+    0 0.46875rem 2.1875rem rgba(4, 9, 20, 0.03),
+    0 0.75rem 1.25rem rgba(4, 9, 20, 0.04),
+    0 0.25rem 0.55rem rgba(4, 9, 20, 0.06),
+    0 0.125rem 0.1875rem rgba(4, 9, 20, 0.03);
+}
+
+/* ArchitectUI Signature Gradients */
+.bg-midnight-bloom {
+  background-image: linear-gradient(-20deg, #2b5876 0%, #4e4376 100%);
+}
+
+.bg-arielle-smile {
+  background-image: radial-gradient(circle 248px at center, #16d9e3 0%, #30c7ec 47%, #46aef7 100%);
+}
+
+.bg-grow-early {
+  background-image: linear-gradient(to top, #0ba360 0%, #3cba92 100%);
+}
+
+/* Subtle custom scrollbars */
+.architect-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.architect-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.architect-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 9999px;
+}
+
+.architect-scroll:hover::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.22);
+}

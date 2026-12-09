@@ -3,7 +3,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App.jsx";
-import "./styles/global.css";
+import "./index.css";
 import "./styles/aero-background.css";
 import "./styles/preloader.css";
 import "./styles/navbar.css";

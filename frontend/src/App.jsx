@@ -233,12 +233,15 @@ export default function App() {
 
   if (isAdminRoute) {
     return (
-      <Suspense fallback={null}>
-        <Routes>
-          <Route path="/admin" element={<AdminPanel />} />
-          <Route path="/admin/*" element={<AdminPanel />} />
-        </Routes>
-      </Suspense>
+      <>
+        <Suspense fallback={null}>
+          <Routes>
+            <Route path="/admin" element={<AdminPanel />} />
+            <Route path="/admin/*" element={<AdminPanel />} />
+          </Routes>
+        </Suspense>
+        {loading && <Preloader onFinish={finishLoading} />}
+      </>
     );
   }
 

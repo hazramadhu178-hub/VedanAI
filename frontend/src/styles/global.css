@@ -82,6 +82,7 @@ h3 { letter-spacing: -.042em; }
   .site-container { width: calc(100% - 34px); }
   h2 { font-size: clamp(38px, 9vw, 56px); line-height: 1.11; }
   .section-label { font-size: 11px; }
+  .site-container p:not(.section-label) { font-size: 15px; }
   .heading-capsule { width: 95px; height: 34px; }
 }
 

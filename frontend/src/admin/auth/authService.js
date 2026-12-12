@@ -1,19 +1,3 @@
-/**
- * Authentication layer for the admin panel.
- *
- * ⚠️  DEMO IMPLEMENTATION — there is no real server behind this.
- * Replace the body of each async function below with a call to YOUR backend
- * (fetch / axios / your auth SDK). The UI only depends on these signatures:
- *
- *   login(email, password)  -> Promise<boolean>   true = accepted, false = wrong credentials
- *   register(details)       -> Promise<void>      throw an Error to show a failure message
- *   requestPasswordReset()  -> Promise<void>
- *   loginWithProvider()     -> Promise<void>
- *
- * Session helpers (isSignedIn / startSession / endSession) only remember a flag
- * in the browser. For production, store and verify a real token / cookie instead.
- */
-
 export const DEMO_EMAIL = 'alina.mclourd@architect.com';
 export const DEMO_PASSWORD = 'demo1234';
 

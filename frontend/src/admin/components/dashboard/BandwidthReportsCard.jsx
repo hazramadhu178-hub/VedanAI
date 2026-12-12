@@ -78,10 +78,6 @@ export const BandwidthReportsCard = () => {
     <div className="bg-white rounded-[4px] architect-card-shadow border border-black/[0.03]">
       {/* Card Header */}
       <div className="h-[54px] px-5 border-b border-[rgba(26,54,126,0.11)] flex items-center justify-between">
-        <h2 className="text-[13px] font-bold uppercase tracking-[0.02em] text-[#495057]">
-          BANDWIDTH REPORTS
-        </h2>
-
         <div className="flex items-center gap-1">
           <button
             type="button"

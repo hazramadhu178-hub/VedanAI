@@ -6,8 +6,9 @@ import Preloader from "./components/Preloader.jsx";
 import AeroBackground from "./components/AeroBackground.jsx";
 import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
-import { services, servicesBySlug } from "./serviceCatalog.js";
+import { servicesBySlug } from "./serviceCatalog.js";
 import { getCanonicalUrl, getMetadataForPath } from "./routeMetadata.js";
+import { getStructuredDataForPath } from "./structuredData.js";
 
 const AboutPage = lazy(() => import("./pages/AboutPage.jsx"));
 const ContactPage = lazy(() => import("./pages/ContactPage.jsx"));
@@ -22,8 +23,6 @@ const AdminPanel = lazy(() =>
     default: module.AdminPanel,
   }))
 );
-
-const organizationId = "https://vedanai.pages.dev/#organization";
 
 export default function App() {
   const location = useLocation();
@@ -69,48 +68,11 @@ export default function App() {
   }, [page, service]);
 
   useEffect(() => {
-    const scriptId = "vedanai-services-structured-data";
-    let script = document.getElementById(scriptId);
-    const routeServices = service ? [service] : page === "services" ? services : [];
-
-    if (!routeServices.length) {
-      script?.remove();
-      return;
+    const script = document.getElementById("vedanai-structured-data");
+    if (script) {
+      script.textContent = JSON.stringify(getStructuredDataForPath(pathname));
     }
-
-    if (!script) {
-      script = document.createElement("script");
-      script.id = scriptId;
-      script.type = "application/ld+json";
-      document.head.appendChild(script);
-    }
-
-    const graph = routeServices.map((item) => ({
-      "@type": "Service",
-      "@id": `https://vedanai.pages.dev/services/${item.slug}#service`,
-      name: item.name,
-      serviceType: item.name,
-      description: item.description,
-      url: `https://vedanai.pages.dev/services/${item.slug}`,
-      provider: { "@id": organizationId },
-    }));
-
-    if (service) {
-      graph.push({
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: "https://vedanai.pages.dev/" },
-          { "@type": "ListItem", position: 2, name: "Services", item: "https://vedanai.pages.dev/services" },
-          { "@type": "ListItem", position: 3, name: service.name, item: `https://vedanai.pages.dev/services/${service.slug}` },
-        ],
-      });
-    }
-
-    script.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@graph": graph,
-    });
-  }, [page, service]);
+  }, [pathname]);
 
   useEffect(() => {
     const targetId = location.hash.slice(1);

@@ -6,7 +6,11 @@ const EXIT_DURATION = 220;
 const wait = (duration) => new Promise((resolve) => window.setTimeout(resolve, duration));
 
 export default function Preloader({ onFinish }) {
-  const [hasBoot] = useState(() => Boolean(document.getElementById("boot-preloader")));
+  const [hasBoot] = useState(
+    () =>
+      typeof document === "undefined" ||
+      Boolean(document.getElementById("boot-preloader"))
+  );
   const [leaving, setLeaving] = useState(false);
 
   useEffect(() => {

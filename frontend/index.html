@@ -7,29 +7,13 @@
     <title>VedanAI | Web Development, Backend &amp; SEO</title>
     <meta name="description" content="VedanAI provides web development, backend engineering, static website design, and technical SEO services." />
 
-    <!-- Canonical and og:url are set per page by the script below (no hardcoded homepage canonical). -->
-    <script>
-      (function () {
-        var origin = "https://vedanai.pages.dev";
-        var path = window.location.pathname.replace(/\/+$/, "") || "/";
-        var url = origin + (path === "/" ? "/" : path);
-
-        var canonical = document.createElement("link");
-        canonical.rel = "canonical";
-        canonical.href = url;
-        document.head.appendChild(canonical);
-
-        var og = document.createElement("meta");
-        og.setAttribute("property", "og:url");
-        og.content = url;
-        document.head.appendChild(og);
-      })();
-    </script>
+    <link rel="canonical" href="https://vedanai.pages.dev/" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="VedanAI" />
     <meta property="og:title" content="VedanAI | Web Development, Backend &amp; SEO" />
     <meta property="og:description" content="VedanAI provides web development, backend engineering, static website design, and technical SEO services." />
+    <meta property="og:url" content="https://vedanai.pages.dev/" />
     <meta property="og:image" content="https://vedanai.pages.dev/images/hero-hands.webp" />
     <meta property="og:image:alt" content="A metallic robotic hand and a human hand reaching toward each other" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -37,7 +21,7 @@
     <meta name="twitter:description" content="VedanAI provides web development, backend engineering, static website design, and technical SEO services." />
     <meta name="twitter:image" content="https://vedanai.pages.dev/images/hero-hands.webp" />
 
-    <script type="application/ld+json">
+    <script id="vedanai-structured-data" type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [

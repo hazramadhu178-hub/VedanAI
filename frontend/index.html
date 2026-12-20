@@ -4,19 +4,39 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#06030f" />
+    <title>VedanAI | Web Development, Backend &amp; SEO</title>
     <meta name="description" content="VedanAI provides web development, backend engineering, static website design, and technical SEO services." />
-    <link rel="canonical" href="https://vedanai.pages.dev/" />
+
+    <!-- Canonical and og:url are set per page by the script below (no hardcoded homepage canonical). -->
+    <script>
+      (function () {
+        var origin = "https://vedanai.pages.dev";
+        var path = window.location.pathname.replace(/\/+$/, "") || "/";
+        var url = origin + (path === "/" ? "/" : path);
+
+        var canonical = document.createElement("link");
+        canonical.rel = "canonical";
+        canonical.href = url;
+        document.head.appendChild(canonical);
+
+        var og = document.createElement("meta");
+        og.setAttribute("property", "og:url");
+        og.content = url;
+        document.head.appendChild(og);
+      })();
+    </script>
+
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="VedanAI" />
     <meta property="og:title" content="VedanAI | Web Development, Backend &amp; SEO" />
     <meta property="og:description" content="VedanAI provides web development, backend engineering, static website design, and technical SEO services." />
-    <meta property="og:url" content="https://vedanai.pages.dev/" />
     <meta property="og:image" content="https://vedanai.pages.dev/images/hero-hands.webp" />
     <meta property="og:image:alt" content="A metallic robotic hand and a human hand reaching toward each other" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="VedanAI | Web Development, Backend &amp; SEO" />
     <meta name="twitter:description" content="VedanAI provides web development, backend engineering, static website design, and technical SEO services." />
     <meta name="twitter:image" content="https://vedanai.pages.dev/images/hero-hands.webp" />
+
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -46,10 +66,10 @@
         ]
       }
     </script>
-    <link rel="ard" href="/.well-known/ard.json" type="application/json" />
+
     <script>
       if (window.location.pathname === "/") {
-        const heroPreload = document.createElement("link");
+        var heroPreload = document.createElement("link");
         heroPreload.rel = "preload";
         heroPreload.as = "image";
         heroPreload.href = "/images/hero-hands.webp";
@@ -62,6 +82,7 @@
         document.head.appendChild(heroPreload);
       }
     </script>
+
     <link rel="icon" type="image/png" href="/images/icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -74,7 +95,7 @@
     <noscript>
       <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
     </noscript>
-    <title>VedanAI | Web Development, Backend &amp; SEO</title>
+
     <style>
       html, body {
         margin: 0;
@@ -178,5 +199,18 @@
     </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+
+    <!-- Safety net: never leave the preloader covering the page if the app is slow or fails. -->
+    <script>
+      window.addEventListener("load", function () {
+        setTimeout(function () {
+          var el = document.getElementById("boot-preloader");
+          if (el) {
+            el.classList.add("preloader--leaving");
+            setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 300);
+          }
+        }, 4000);
+      });
+    </script>
   </body>
 </html>

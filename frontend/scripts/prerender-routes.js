@@ -35,7 +35,7 @@ const expectedHeadings = {
   "/services": "Web, Backend & SEO Services for Your Project",
   "/services/web-development": "Custom Web Development for Businesses That Want to Grow",
   "/services/static-website-design": "Fast and Responsive Static Website Design for Businesses",
-  "/services/backend-development": "Backend Development",
+  "/services/backend-development": "Custom Backend Development for Reliable Web Applications",
   "/services/seo-digital-growth": "Technical SEO & Digital Growth",
   "/projects": "Illustrative Project Concepts",
   "/contact": "Let’s Start Something Great Together.",

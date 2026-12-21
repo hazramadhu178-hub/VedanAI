@@ -143,6 +143,120 @@ export default function ServiceDetailPage() {
               </div>
             </section>
           </div>
+        ) : service.backendDevelopmentContent ? (
+          <div className="service-detail__content">
+            <section
+              className="service-detail__content-section"
+              aria-labelledby="backend-build-heading"
+            >
+              <h2 id="backend-build-heading">What We Build</h2>
+              <div className="service-detail__content-grid">
+                {service.backendDevelopmentContent.buildTypes.map((item) => (
+                  <article className="service-detail__content-card" key={item.title}>
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                    <ul>
+                      {item.items.map((listItem) => <li key={listItem}>{listItem}</li>)}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section
+              className="service-detail__content-section"
+              aria-labelledby="backend-included-heading"
+            >
+              <h2 id="backend-included-heading">
+                What's Included in Our Backend Development Services
+              </h2>
+              <p className="service-detail__content-lead">
+                Depending on your project requirements, our backend development
+                services can include:
+              </p>
+              <div className="service-detail__content-grid service-detail__content-grid--three">
+                {service.backendDevelopmentContent.included.map((item) => (
+                  <article className="service-detail__content-card" key={item.title}>
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section
+              className="service-detail__content-section"
+              aria-labelledby="backend-technologies-heading"
+            >
+              <h2 id="backend-technologies-heading">Technologies We Use</h2>
+              <p className="service-detail__content-lead">
+                VedanAI uses the following backend technologies to develop
+                server-side applications.
+              </p>
+              <div className="service-detail__content-grid service-detail__content-grid--three">
+                {service.backendDevelopmentContent.technologies.map((item) => (
+                  <article className="service-detail__content-card" key={item.title}>
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                  </article>
+                ))}
+              </div>
+              <p className="service-detail__content-note">
+                {service.backendDevelopmentContent.technologyNote}
+              </p>
+            </section>
+
+            <section
+              className="service-detail__content-section"
+              aria-labelledby="backend-architecture-heading"
+            >
+              <h2 id="backend-architecture-heading">How Backend Development Works</h2>
+              <p className="service-detail__content-lead">
+                {service.backendDevelopmentContent.architectureIntro}
+              </p>
+              <div className="service-detail__content-grid service-detail__content-grid--three">
+                {service.backendDevelopmentContent.architecture.map((item) => (
+                  <article className="service-detail__content-card" key={item.title}>
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                  </article>
+                ))}
+              </div>
+              <p className="service-detail__content-note">
+                {service.backendDevelopmentContent.architectureNote}
+              </p>
+            </section>
+
+            <section
+              className="service-detail__content-section"
+              aria-labelledby="backend-process-heading"
+            >
+              <h2 id="backend-process-heading">Our Backend Development Process</h2>
+              <ol className="service-detail__process-list">
+                {service.backendDevelopmentContent.process.map((step) => (
+                  <li className="service-detail__process-card" key={step.title}>
+                    <h3>{step.title}</h3>
+                    <p>{step.description}</p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            <section
+              className="service-detail__content-section"
+              aria-labelledby="backend-audiences-heading"
+            >
+              <h2 id="backend-audiences-heading">Who Needs Backend Development?</h2>
+              <div className="service-detail__content-grid service-detail__content-grid--three">
+                {service.backendDevelopmentContent.audiences.map((item) => (
+                  <article className="service-detail__content-card" key={item.title}>
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+          </div>
         ) : (
           <div className="service-detail__sections">
             {service.sections.map((section) => (
@@ -211,7 +325,7 @@ export default function ServiceDetailPage() {
           </section>
         )}
 
-        {!service.staticWebsiteContent && (
+        {!service.staticWebsiteContent && !service.backendDevelopmentContent && (
           <section className="service-detail__technology">
             <h2>{service.slug === "web-development" ? "Implementation approach" : "Technology and implementation"}</h2>
             <p>{service.technologyNote}</p>

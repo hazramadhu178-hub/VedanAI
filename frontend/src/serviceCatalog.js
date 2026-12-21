@@ -410,47 +410,286 @@ export const services = [
   },
   {
     slug: "backend-development",
-    metaTitle: "Backend Development Services | VedanAI",
+    metaTitle:
+      "Backend Development Services | Node.js & MySQL Solutions | VedanAI",
     name: "Backend Development",
-    title: "Backend Development",
+    title: "Custom Backend Development for Reliable Web Applications",
     description:
-      "Server-side functionality and API development scoped to the needs of a website or application.",
+      "VedanAI provides custom backend development using Node.js, Express.js, and MySQL, including REST APIs, database integration, authentication, and server-side applications.",
     intro:
-      "Backend development covers the server-side logic that supports an application. VedanAI can help define API behavior, connect application features, and implement backend requirements in line with the agreed project scope.",
-    sections: [
-      {
-        title: "Backend project areas",
-        items: [
-          "Server-side application logic",
-          "REST API routes and request handling",
-          "Integration between frontend features and backend services",
-          "Error handling and validation for application workflows",
-        ],
-      },
-      {
-        title: "Requirements before implementation",
-        items: [
-          "Review the application and its expected users",
-          "Define data flows, endpoints, and integrations",
-          "Implement the agreed backend behavior",
-          "Test the main request and response paths",
-        ],
-      },
+      "VedanAI provides backend development services to build the server-side functionality that powers websites, web applications, and digital platforms. We develop custom APIs, database-driven applications, authentication systems, and backend solutions using Node.js, Express.js, and MySQL.",
+    introParagraphs: [
+      "VedanAI provides backend development services to build the server-side functionality that powers websites, web applications, and digital platforms. We develop custom APIs, database-driven applications, authentication systems, and backend solutions using Node.js, Express.js, and MySQL.",
+      "Our focus is on creating structured, maintainable, and reliable backend systems that support your application's functionality, data management, and business requirements.",
     ],
-    technologyNote:
-      "The VedanAI project repository includes a Node.js and Express backend. The appropriate stack for another project depends on its existing system and requirements.",
+    eyebrow: "BACKEND DEVELOPMENT SERVICES",
+    primaryCta: "START YOUR BACKEND PROJECT",
+    secondaryCta: "Explore Our Services",
+    backendDevelopmentContent: {
+      buildTypes: [
+        {
+          title: "Custom Backend Development",
+          description:
+            "Server-side systems designed to handle application logic, data processing, business operations, and communication between different application components.",
+          items: [
+            "Custom server-side applications",
+            "Business logic implementation",
+            "Application functionality",
+            "Backend architecture",
+          ],
+        },
+        {
+          title: "REST API Development",
+          description:
+            "APIs that allow frontend applications, mobile applications, and external services to communicate with backend systems.",
+          items: [
+            "RESTful API development",
+            "API endpoints",
+            "Request and response handling",
+            "API integration",
+          ],
+        },
+        {
+          title: "Database Development and Integration",
+          description:
+            "Structured database solutions for storing, retrieving, and managing application information.",
+          items: [
+            "MySQL database design",
+            "Database integration",
+            "Data relationships",
+            "CRUD operations",
+            "Query development",
+          ],
+        },
+        {
+          title: "Authentication and Authorization",
+          description:
+            "Backend functionality to manage user identities, login processes, and access permissions.",
+          items: [
+            "User registration and login",
+            "Password handling",
+            "Session or token-based authentication",
+            "Role-based access control",
+            "Protected API endpoints",
+          ],
+        },
+        {
+          title: "Admin Panel and Dashboard Backends",
+          description:
+            "Backend functionality that supports administrative interfaces and business management systems.",
+          items: [
+            "Admin authentication",
+            "User management",
+            "Data management",
+            "Dashboard APIs",
+            "Administrative operations",
+          ],
+        },
+        {
+          title: "Third-Party API Integration",
+          description:
+            "Connect backend applications with external services to support additional business functionality.",
+          items: [
+            "Payment service integration",
+            "Email service integration",
+            "External API connections",
+            "Data exchange between services",
+          ],
+        },
+      ],
+      included: [
+        {
+          title: "Server-Side Application Development",
+          description:
+            "Implementation of application logic, request handling, server-side operations, and business functionality.",
+        },
+        {
+          title: "API Development",
+          description:
+            "Structured REST API endpoints for frontend applications, external services, and other connected systems.",
+        },
+        {
+          title: "Database Design and Management",
+          description:
+            "MySQL database structures, tables, relationships, queries, and data operations designed around application requirements.",
+        },
+        {
+          title: "Authentication and Access Control",
+          description:
+            "User authentication, password security, authorization rules, and protected application resources.",
+        },
+        {
+          title: "Input Validation and Error Handling",
+          description:
+            "Validation of incoming data, consistent API responses, and appropriate error handling.",
+        },
+        {
+          title: "Integration and Communication",
+          description:
+            "Connections between backend applications, frontend interfaces, email services, payment services, and other supported external APIs.",
+        },
+        {
+          title: "Testing and Deployment",
+          description:
+            "Backend functionality checks, API testing, database integration verification, environment configuration, and deployment support.",
+        },
+      ],
+      technologies: [
+        {
+          title: "Node.js",
+          description:
+            "JavaScript runtime used to build server-side applications and backend services.",
+        },
+        {
+          title: "Express.js",
+          description:
+            "Backend framework used to create routes, middleware, APIs, and request-handling logic.",
+        },
+        {
+          title: "MySQL",
+          description:
+            "Relational database used to store, organize, and retrieve application data.",
+        },
+      ],
+      technologyNote:
+        "Technology selection and implementation depend on the project's functionality, architecture, and maintenance requirements.",
+      architecture: [
+        {
+          title: "Frontend Application",
+          description:
+            "The website or web application that users interact with.",
+        },
+        {
+          title: "Node.js and Express.js",
+          description:
+            "The backend layer that processes API requests, validates data, executes business logic, and communicates with the database.",
+        },
+        {
+          title: "MySQL Database",
+          description:
+            "The database layer responsible for storing, retrieving, updating, and managing application data.",
+        },
+      ],
+      architectureIntro:
+        "Backend systems handle the operations that take place behind the user interface.",
+      architectureNote:
+        "The frontend communicates with the backend through APIs. The backend processes requests and returns appropriate responses to the frontend.",
+      process: [
+        {
+          title: "Requirements and Analysis",
+          description:
+            "We understand the application's purpose, business logic, data requirements, users, and expected functionality.",
+        },
+        {
+          title: "Architecture and Database Planning",
+          description:
+            "We plan the API structure, backend components, database schema, data relationships, and authentication requirements.",
+        },
+        {
+          title: "Backend Development",
+          description:
+            "We implement server-side logic, API endpoints, database operations, authentication, and required integrations.",
+        },
+        {
+          title: "Testing and Deployment",
+          description:
+            "We test API responses, database operations, authentication, error handling, and deployment configuration.",
+        },
+      ],
+      audiences: [
+        {
+          title: "Startups",
+          description:
+            "Build the server-side foundation for new websites, applications, and digital products.",
+        },
+        {
+          title: "Businesses",
+          description:
+            "Automate business operations, manage information, and support application functionality.",
+        },
+        {
+          title: "E-commerce Businesses",
+          description:
+            "Implement backend functionality for products, orders, customers, and payment integrations.",
+        },
+        {
+          title: "Agencies",
+          description:
+            "Develop backend systems and API services for client-facing websites and applications.",
+        },
+        {
+          title: "Organizations",
+          description:
+            "Create data-driven systems, administrative tools, and internal management applications.",
+        },
+        {
+          title: "Existing Website Owners",
+          description:
+            "Extend an existing frontend with APIs, database functionality, authentication, and server-side features.",
+        },
+      ],
+    },
     faqs: [
       {
-        question: "Can you develop an API for an existing application?",
+        question: "What is backend development?",
         answer:
-          "API work can be scoped for existing applications. Requirements depend on the current architecture and the functionality needed.",
+          "Backend development is the process of creating the server-side functionality that powers websites and web applications. It includes application logic, APIs, database operations, authentication, and communication between different application components.",
       },
       {
-        question: "Do backend projects always need a database?",
+        question: "What backend technologies does VedanAI use?",
         answer:
-          "Not necessarily. Data storage needs depend on the application and its workflows; these are reviewed as part of project scoping.",
+          "VedanAI uses Node.js, Express.js, and MySQL for backend development. These technologies support server-side applications, REST APIs, and relational database functionality.",
+      },
+      {
+        question: "What is the difference between frontend and backend development?",
+        answer:
+          "Frontend development focuses on the interface users see and interact with in a browser. Backend development handles server-side operations such as data processing, authentication, business logic, and database communication.",
+      },
+      {
+        question: "What is REST API development?",
+        answer:
+          "REST API development involves creating endpoints that allow applications to exchange data through HTTP requests. APIs commonly support operations such as retrieving, creating, updating, and deleting application data.",
+      },
+      {
+        question: "Can you connect a backend to an existing website?",
+        answer:
+          "Yes. VedanAI can develop backend APIs and integrate them with an existing frontend, depending on its architecture and technical requirements.",
+      },
+      {
+        question: "Can you develop a database-driven web application?",
+        answer:
+          "Yes. VedanAI can develop applications using Node.js, Express.js, and MySQL to support data storage, retrieval, user management, and application operations.",
+      },
+      {
+        question: "Do you provide authentication and login functionality?",
+        answer:
+          "Yes. Backend projects can include user registration, login, password handling, session or token-based authentication, and authorization based on project requirements.",
+      },
+      {
+        question: "Can you integrate payment gateways and email services?",
+        answer:
+          "Yes. Supported third-party services can be integrated into backend applications to handle payment processing, transactional emails, and other external operations.",
+      },
+      {
+        question: "How much does backend development cost?",
+        answer:
+          "Backend development costs depend on application complexity, database requirements, API endpoints, authentication, integrations, and project scope. VedanAI reviews the requirements before preparing a quotation.",
+      },
+      {
+        question: "How long does backend development take?",
+        answer:
+          "The development timeline depends on the application's functionality, database structure, integrations, and testing requirements. A timeline is established after reviewing the project scope.",
       },
     ],
+    cta: {
+      title: "Build the Backend That Powers Your Application",
+      description:
+        "Need custom APIs, database integration, authentication, or server-side application functionality?",
+      detail:
+        "VedanAI can help develop backend systems using Node.js, Express.js, and MySQL to support your business and application requirements.",
+      button: "START YOUR BACKEND PROJECT",
+      secondaryButton: "CONTACT VEDANAI",
+    },
   },
   {
     slug: "seo-digital-growth",

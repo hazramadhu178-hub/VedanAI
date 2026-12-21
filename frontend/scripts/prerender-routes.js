@@ -34,7 +34,7 @@ const expectedHeadings = {
   "/about": "We Design, Build & Scale Software That Moves Business Forward.",
   "/services": "Web, Backend & SEO Services for Your Project",
   "/services/web-development": "Custom Web Development for Businesses That Want to Grow",
-  "/services/static-website-design": "Static Website Design",
+  "/services/static-website-design": "Fast and Responsive Static Website Design for Businesses",
   "/services/backend-development": "Backend Development",
   "/services/seo-digital-growth": "Technical SEO & Digital Growth",
   "/projects": "Illustrative Project Concepts",

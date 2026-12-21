@@ -21,27 +21,140 @@ export default function ServiceDetailPage() {
         </nav>
 
         <header className="service-detail__hero" data-reveal>
-          <SectionLabel>VedanAI Services</SectionLabel>
+          <SectionLabel>{service.eyebrow || "VedanAI Services"}</SectionLabel>
           <h1 id="service-detail-heading">{service.title}</h1>
-          <p>{service.intro}</p>
+          {(service.introParagraphs || [service.intro]).map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
           <div className="service-detail__actions">
-            <ButtonLink to="/contact">DISCUSS A PROJECT</ButtonLink>
+            <ButtonLink to="/contact">
+              {service.primaryCta || "DISCUSS A PROJECT"}
+            </ButtonLink>
             <Link className="services-ghost-button" to="/services">
-              All services <ArrowIcon />
+              {service.secondaryCta || "All services"} <ArrowIcon />
             </Link>
           </div>
         </header>
 
-        <div className="service-detail__sections">
-          {service.sections.map((section) => (
-            <section className="service-detail__section" key={section.title}>
-              <h2>{section.title}</h2>
-              <ul>
-                {section.items.map((item) => <li key={item}>{item}</li>)}
-              </ul>
+        {service.staticWebsiteContent ? (
+          <div className="service-detail__content">
+            <section
+              className="service-detail__content-section"
+              aria-labelledby="static-build-heading"
+            >
+              <h2 id="static-build-heading">What We Build</h2>
+              <div className="service-detail__content-grid">
+                {service.staticWebsiteContent.buildTypes.map((item) => (
+                  <article className="service-detail__content-card" key={item.title}>
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                    <ul>
+                      {item.items.map((listItem) => <li key={listItem}>{listItem}</li>)}
+                    </ul>
+                  </article>
+                ))}
+              </div>
             </section>
-          ))}
-        </div>
+
+            <section
+              className="service-detail__content-section"
+              aria-labelledby="static-included-heading"
+            >
+              <h2 id="static-included-heading">
+                What's Included in Our Static Website Development?
+              </h2>
+              <div className="service-detail__content-grid service-detail__content-grid--three">
+                {service.staticWebsiteContent.included.map((item) => (
+                  <article className="service-detail__content-card" key={item.title}>
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section
+              className="service-detail__content-section"
+              aria-labelledby="static-advantages-heading"
+            >
+              <h2 id="static-advantages-heading">Why Choose a Static Website?</h2>
+              <div className="service-detail__content-grid">
+                {service.staticWebsiteContent.advantages.map((item) => (
+                  <article className="service-detail__content-card" key={item.title}>
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section
+              className="service-detail__content-section"
+              aria-labelledby="static-technologies-heading"
+            >
+              <h2 id="static-technologies-heading">Technologies We Use</h2>
+              <p className="service-detail__content-lead">
+                VedanAI uses established frontend technologies to create static websites
+                according to the project's requirements.
+              </p>
+              <div className="service-detail__content-grid service-detail__content-grid--three">
+                {service.staticWebsiteContent.technologies.map((item) => (
+                  <article className="service-detail__content-card" key={item.title}>
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                  </article>
+                ))}
+              </div>
+              <p className="service-detail__content-note">
+                {service.staticWebsiteContent.technologyNote}
+              </p>
+            </section>
+
+            <section
+              className="service-detail__content-section"
+              aria-labelledby="static-process-heading"
+            >
+              <h2 id="static-process-heading">Our Development Process</h2>
+              <ol className="service-detail__process-list">
+                {service.staticWebsiteContent.process.map((step) => (
+                  <li className="service-detail__process-card" key={step.title}>
+                    <h3>{step.title}</h3>
+                    <p>{step.description}</p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            <section
+              className="service-detail__content-section"
+              aria-labelledby="static-audiences-heading"
+            >
+              <h2 id="static-audiences-heading">Who Needs a Static Website?</h2>
+              <p className="service-detail__content-lead">
+                Static websites are particularly suitable for:
+              </p>
+              <div className="service-detail__content-grid service-detail__content-grid--three">
+                {service.staticWebsiteContent.audiences.map((item) => (
+                  <article className="service-detail__content-card" key={item.title}>
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+          </div>
+        ) : (
+          <div className="service-detail__sections">
+            {service.sections.map((section) => (
+              <section className="service-detail__section" key={section.title}>
+                <h2>{section.title}</h2>
+                <ul>
+                  {section.items.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+              </section>
+            ))}
+          </div>
+        )}
 
         {service.categories && (
           <section className="service-detail__categories" aria-labelledby="web-categories-heading">
@@ -98,10 +211,12 @@ export default function ServiceDetailPage() {
           </section>
         )}
 
-        <section className="service-detail__technology">
-          <h2>{service.slug === "web-development" ? "Implementation approach" : "Technology and implementation"}</h2>
-          <p>{service.technologyNote}</p>
-        </section>
+        {!service.staticWebsiteContent && (
+          <section className="service-detail__technology">
+            <h2>{service.slug === "web-development" ? "Implementation approach" : "Technology and implementation"}</h2>
+            <p>{service.technologyNote}</p>
+          </section>
+        )}
 
         <section className="service-detail__faq" aria-labelledby="service-faq-heading">
           <SectionLabel>Questions</SectionLabel>
@@ -118,10 +233,23 @@ export default function ServiceDetailPage() {
 
         <aside className="service-detail__cta">
           <div>
-            <h2>Have a project in mind?</h2>
-            <p>Share your requirements and discuss whether this service fits your project.</p>
+            <h2>{service.cta?.title || "Have a project in mind?"}</h2>
+            <p>
+              {service.cta?.description ||
+                "Share your requirements and discuss whether this service fits your project."}
+            </p>
+            {service.cta?.detail && <p>{service.cta.detail}</p>}
           </div>
-          <ButtonLink to="/contact">CONTACT VEDANAI</ButtonLink>
+          <div className="service-detail__cta-actions">
+            <ButtonLink to="/contact">
+              {service.cta?.button || "CONTACT VEDANAI"}
+            </ButtonLink>
+            {service.cta?.secondaryButton && (
+              <Link className="services-ghost-button" to="/contact">
+                {service.cta.secondaryButton} <ArrowIcon />
+              </Link>
+            )}
+          </div>
         </aside>
       </div>
     </article>

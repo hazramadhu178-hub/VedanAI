@@ -257,6 +257,89 @@ export default function ServiceDetailPage() {
               </div>
             </section>
           </div>
+        ) : service.seoContent ? (
+          <div className="service-detail__content">
+            <section
+              className="service-detail__content-section"
+              aria-labelledby="seo-offers-heading"
+            >
+              <h2 id="seo-offers-heading">What We Offer</h2>
+              <div className="service-detail__content-grid">
+                {service.seoContent.offers.map((offer) => (
+                  <article className="service-detail__content-card" key={offer.title}>
+                    <h3>{offer.title}</h3>
+                    <p>{offer.description}</p>
+                    <ul>
+                      {offer.items.map((item) => <li key={item}>{item}</li>)}
+                    </ul>
+                    {offer.note && <p>{offer.note}</p>}
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section
+              className="service-detail__content-section"
+              aria-labelledby="seo-differences-heading"
+            >
+              <h2 id="seo-differences-heading">
+                SEO, GEO &amp; AEO: What's the Difference?
+              </h2>
+              <div className="service-detail__content-grid service-detail__content-grid--three">
+                {service.seoContent.differences.map((item) => (
+                  <article className="service-detail__content-card" key={item.title}>
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                  </article>
+                ))}
+              </div>
+              <p className="service-detail__content-note">
+                {service.seoContent.differencesNote}
+              </p>
+            </section>
+
+            <section
+              className="service-detail__deliverables"
+              aria-labelledby="seo-included-heading"
+            >
+              <h2 id="seo-included-heading">What's Included in Our SEO Services?</h2>
+              <p className="service-detail__content-lead">
+                Depending on your selected service and project requirements, our work
+                may include:
+              </p>
+              <ul>
+                {service.seoContent.included.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+              <p className="service-detail__content-note">
+                {service.seoContent.includedNote}
+              </p>
+            </section>
+
+            <section
+              className="service-detail__content-section"
+              aria-labelledby="seo-process-heading"
+            >
+              <h2 id="seo-process-heading">Our SEO &amp; Digital Growth Process</h2>
+              <ol className="service-detail__process-list">
+                {service.seoContent.process.map((step) => (
+                  <li className="service-detail__process-card" key={step.title}>
+                    <h3>{step.title}</h3>
+                    <p>{step.description}</p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            <section
+              className="service-detail__target"
+              aria-labelledby="seo-audiences-heading"
+            >
+              <h2 id="seo-audiences-heading">Who Needs SEO, GEO &amp; AEO Services?</h2>
+              <ul>
+                {service.seoContent.audiences.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            </section>
+          </div>
         ) : (
           <div className="service-detail__sections">
             {service.sections.map((section) => (
@@ -325,7 +408,9 @@ export default function ServiceDetailPage() {
           </section>
         )}
 
-        {!service.staticWebsiteContent && !service.backendDevelopmentContent && (
+        {!service.staticWebsiteContent &&
+          !service.backendDevelopmentContent &&
+          !service.seoContent && (
           <section className="service-detail__technology">
             <h2>{service.slug === "web-development" ? "Implementation approach" : "Technology and implementation"}</h2>
             <p>{service.technologyNote}</p>

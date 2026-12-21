@@ -693,47 +693,263 @@ export const services = [
   },
   {
     slug: "seo-digital-growth",
-    metaTitle: "Technical SEO Services | VedanAI",
+    metaTitle: "SEO, GEO & AEO Services | Digital Growth | VedanAI",
     name: "SEO & Digital Growth",
-    title: "Technical SEO & Digital Growth",
+    title: "SEO, GEO & AEO Services to Grow Your Online Visibility",
     description:
-      "Technical and on-page website improvements that support search engine discovery and help users understand site content.",
+      "Improve your website's visibility, reach the right audience, and build a stronger online presence with VedanAI's SEO and digital growth services.",
     intro:
-      "VedanAI's SEO work focuses on the website itself: crawlable structure, useful metadata, clear page content, and technical details that help search engines interpret pages. Search rankings and traffic are not guaranteed and depend on many factors beyond implementation.",
-    sections: [
-      {
-        title: "Technical and on-page areas",
-        items: [
-          "Page titles, descriptions, and canonical URLs",
-          "Internal links and crawlable page structure",
-          "Image alternatives and responsive image delivery",
-          "Structured data that accurately reflects visible content",
-        ],
-      },
-      {
-        title: "A site-specific review",
-        items: [
-          "Review the existing pages and their purpose",
-          "Identify relevant technical and content issues",
-          "Prioritize changes based on the site and scope",
-          "Implement and verify agreed updates",
-        ],
-      },
+      "Improve your website's visibility, reach the right audience, and build a stronger online presence with VedanAI's SEO and digital growth services.",
+    introParagraphs: [
+      "Improve your website's visibility, reach the right audience, and build a stronger online presence with VedanAI's SEO and digital growth services.",
+      "We help businesses optimize their websites for traditional search engines and emerging AI-powered search experiences through technical SEO, content optimization, keyword research, GEO, and AEO strategies.",
+      "Whether you're launching a new website or improving an existing one, our goal is to build a stronger foundation for sustainable organic growth.",
     ],
-    technologyNote:
-      "This website uses route-specific metadata, canonical URLs, responsive image sources, and JSON-LD structured data. Other site recommendations depend on an audit.",
+    eyebrow: "SEO, GEO & AEO SERVICES",
+    primaryCta: "START YOUR SEO PROJECT",
+    secondaryCta: "Explore Our Services",
+    seoContent: {
+      offers: [
+        {
+          title: "Technical SEO",
+          description:
+            "Improve your website's technical foundation so search engines can efficiently discover, crawl, and understand your pages.",
+          items: [
+            "Website technical audits",
+            "Crawlability and indexability checks",
+            "XML sitemap and robots.txt optimization",
+            "Website structure and URL improvements",
+            "Page speed and Core Web Vitals recommendations",
+            "Mobile usability checks",
+            "Canonical tag implementation",
+            "Structured data and schema markup",
+          ],
+        },
+        {
+          title: "On-Page SEO",
+          description:
+            "Optimize individual website pages to improve their relevance, structure, and search visibility.",
+          items: [
+            "SEO title and meta description optimization",
+            "Heading structure and content organization",
+            "Keyword placement and search intent alignment",
+            "Image alt text optimization",
+            "Internal linking improvements",
+            "URL structure optimization",
+            "Content relevance and readability improvements",
+          ],
+        },
+        {
+          title: "Off-Page SEO & Backlink Building",
+          description:
+            "Strengthen your website's authority and reputation through relevant external references and ethical link-building practices.",
+          items: [
+            "Backlink profile analysis",
+            "Competitor backlink research",
+            "Relevant backlink opportunity research",
+            "Link-building strategy recommendations",
+            "Brand mentions and online presence opportunities",
+            "Identification of potentially harmful or irrelevant links",
+          ],
+          note:
+            "We prioritize relevance and quality rather than artificial link volume.",
+        },
+        {
+          title: "Local SEO",
+          description:
+            "Help businesses improve their visibility in location-based searches and reach customers in their service areas.",
+          items: [
+            "Google Business Profile optimization",
+            "Local keyword research",
+            "Business information consistency",
+            "Local landing page optimization",
+            "Local business schema recommendations",
+            "Review and reputation management recommendations",
+          ],
+        },
+        {
+          title: "Keyword Research",
+          description:
+            "Identify relevant search terms and understand what potential customers are looking for.",
+          items: [
+            "Primary and secondary keyword research",
+            "Search intent analysis",
+            "Long-tail keyword opportunities",
+            "Competitor keyword research",
+            "Keyword grouping and mapping",
+            "Content topic recommendations",
+          ],
+        },
+        {
+          title: "Content Optimization",
+          description:
+            "Improve existing website content and create a stronger content structure that serves users and search engines.",
+          items: [
+            "Existing content audits",
+            "Content structure and readability improvements",
+            "Search intent alignment",
+            "Topic and entity coverage",
+            "Heading and metadata improvements",
+            "FAQ content recommendations",
+            "Content gap analysis",
+          ],
+        },
+        {
+          title: "GEO — Generative Engine Optimization",
+          description:
+            "Prepare website content so AI-powered search and answer systems can more effectively understand, interpret, and potentially reference your information.",
+          items: [
+            "Clear and well-structured website content",
+            "Relevant topic and entity coverage",
+            "Organization and service information clarity",
+            "Structured data recommendations",
+            "Consistent business information",
+            "Helpful, factual, and context-rich content",
+            "Content designed to answer relevant user questions",
+          ],
+        },
+        {
+          title: "AEO — Answer Engine Optimization",
+          description:
+            "Structure website content to provide clear, useful answers to questions that people ask through search engines and answer platforms.",
+          items: [
+            "Question-based keyword research",
+            "FAQ content optimization",
+            "Direct and concise answer formatting",
+            "Structured headings and content hierarchy",
+            "Relevant schema markup",
+            "Conversational search query optimization",
+            "Clear and informative service descriptions",
+          ],
+        },
+      ],
+      differences: [
+        {
+          title: "Search Engine Optimization (SEO)",
+          description:
+            "SEO focuses on improving a website's visibility in traditional search engine results through technical improvements, relevant content, keyword targeting, and website authority.",
+        },
+        {
+          title: "Generative Engine Optimization (GEO)",
+          description:
+            "GEO focuses on making website information easier for generative AI-powered search systems to understand and potentially use in their responses.",
+        },
+        {
+          title: "Answer Engine Optimization (AEO)",
+          description:
+            "AEO focuses on structuring information so answer engines can identify and present clear answers to user questions.",
+        },
+      ],
+      differencesNote:
+        "Together, these approaches help businesses build a more complete search visibility strategy across traditional and emerging search experiences.",
+      included: [
+        "Website SEO audit and analysis",
+        "Keyword and competitor research",
+        "Technical SEO recommendations and implementation",
+        "On-page optimization",
+        "Content structure and metadata improvements",
+        "Internal linking recommendations",
+        "Structured data and schema implementation",
+        "GEO and AEO content optimization",
+        "Local SEO improvements",
+        "Progress monitoring and performance reporting",
+      ],
+      includedNote:
+        "The exact deliverables are defined according to your website, business goals, and selected SEO package.",
+      process: [
+        {
+          title: "Website Audit and Analysis",
+          description:
+            "We review your existing website to identify technical issues, content gaps, search visibility opportunities, and areas for improvement.",
+        },
+        {
+          title: "Research and Strategy",
+          description:
+            "We analyze relevant keywords, search intent, competitors, and your business objectives to develop an optimization strategy.",
+        },
+        {
+          title: "Optimization and Implementation",
+          description:
+            "We work on the agreed technical, on-page, content, GEO, and AEO improvements.",
+        },
+        {
+          title: "Monitoring and Improvement",
+          description:
+            "We review available performance data, evaluate progress, and identify further optimization opportunities.",
+        },
+      ],
+      audiences: [
+        "Startups building their online presence",
+        "Small and medium-sized businesses",
+        "E-commerce websites",
+        "Professional service providers",
+        "Agencies and organizations",
+        "Businesses targeting local customers",
+        "Companies targeting international audiences",
+        "Existing websites seeking better search visibility",
+      ],
+    },
     faqs: [
       {
-        question: "Can SEO guarantee a specific search ranking?",
+        question: "What are SEO services?",
         answer:
-          "No. Search rankings depend on competition, content, site quality, and search engine systems. SEO work can improve technical and on-page foundations but cannot guarantee a position.",
+          "SEO services involve improving a website's technical structure, content, relevance, and authority to help search engines discover and understand its pages and potentially rank them for relevant searches.",
       },
       {
-        question: "Can technical SEO be applied to an existing site?",
+        question: "What is the difference between SEO, GEO, and AEO?",
         answer:
-          "Yes. The work begins with reviewing the existing site and agreeing which technical or on-page changes are appropriate.",
+          "SEO focuses on traditional search engine visibility. GEO focuses on making content understandable and useful for generative AI-powered search systems. AEO focuses on providing clear answers to user questions across answer-oriented search experiences.",
+      },
+      {
+        question: "Can SEO help my new website?",
+        answer:
+          "Yes. SEO can help establish a strong technical and content foundation for a new website. However, indexing and ranking depend on several factors, and results are not guaranteed.",
+      },
+      {
+        question: "What is technical SEO?",
+        answer:
+          "Technical SEO involves improving website infrastructure, crawlability, indexability, page performance, mobile usability, URL structure, and other technical elements that affect search engine access and understanding.",
+      },
+      {
+        question: "How long does SEO take to show results?",
+        answer:
+          "SEO timelines vary depending on website condition, competition, industry, content quality, and implementation. Meaningful improvements can take several months, and there is no guaranteed ranking timeline.",
+      },
+      {
+        question: "What is keyword research?",
+        answer:
+          "Keyword research identifies the search terms people use when looking for products, services, or information. It helps guide website content and optimization priorities.",
+      },
+      {
+        question: "Can you optimize an existing website?",
+        answer:
+          "Yes. We can review an existing website and work on agreed technical SEO, on-page SEO, content, GEO, and AEO improvements without requiring a complete redesign.",
+      },
+      {
+        question: "What is local SEO?",
+        answer:
+          "Local SEO improves a business's visibility in location-based searches. It can include Google Business Profile optimization, local keywords, business information consistency, and location-specific website content.",
+      },
+      {
+        question: "Do you guarantee first-page Google rankings?",
+        answer:
+          "No. Search engine rankings depend on many factors outside any service provider's control. We focus on implementing sound optimization practices and improving measurable website performance rather than guaranteeing specific positions.",
+      },
+      {
+        question: "How can I get started with VedanAI SEO services?",
+        answer:
+          "Contact VedanAI with your website URL, business details, and optimization goals. We can discuss your requirements and recommend an appropriate SEO, GEO, and AEO approach.",
       },
     ],
+    cta: {
+      title: "Build a Stronger Online Presence with VedanAI",
+      description:
+        "Make your website easier to discover, understand, and navigate across modern search experiences.",
+      detail:
+        "Whether you need a technical SEO audit, content optimization, local SEO, GEO, or AEO, VedanAI can help you develop a strategy aligned with your business goals.",
+      button: "START YOUR SEO PROJECT",
+      secondaryButton: "CONTACT VEDANAI",
+    },
   },
 ];
 

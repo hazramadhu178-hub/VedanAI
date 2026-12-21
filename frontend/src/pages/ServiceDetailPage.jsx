@@ -43,8 +43,63 @@ export default function ServiceDetailPage() {
           ))}
         </div>
 
+        {service.categories && (
+          <section className="service-detail__categories" aria-labelledby="web-categories-heading">
+            <h2 id="web-categories-heading">Choose the right web development category</h2>
+            <div className="service-detail__category-grid">
+              {service.categories.map((category) => (
+                <article className="service-detail__category" key={category.title}>
+                  <h3>{category.title}</h3>
+                  <p>{category.description}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {service.deliverables && (
+          <section className="service-detail__deliverables" aria-labelledby="web-deliverables-heading">
+            <h2 id="web-deliverables-heading">Development deliverables</h2>
+            <ul>
+              {service.deliverables.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          </section>
+        )}
+
+        {service.targetClients && (
+          <section className="service-detail__target" aria-labelledby="web-target-heading">
+            <h2 id="web-target-heading">Who this service is for</h2>
+            <ul>
+              {service.targetClients.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          </section>
+        )}
+
+        {service.process && (
+          <section className="service-detail__process" aria-labelledby="web-process-heading">
+            <h2 id="web-process-heading">Development process</h2>
+            <ol>
+              {service.process.map((step) => (
+                <li key={step.title}>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
+        {service.stack && (
+          <section className="service-detail__stack" aria-labelledby="web-stack-heading">
+            <h2 id="web-stack-heading">Technology stack</h2>
+            <ul>
+              {service.stack.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          </section>
+        )}
+
         <section className="service-detail__technology">
-          <h2>Technology and implementation</h2>
+          <h2>{service.slug === "web-development" ? "Implementation approach" : "Technology and implementation"}</h2>
           <p>{service.technologyNote}</p>
         </section>
 

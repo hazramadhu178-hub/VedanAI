@@ -224,6 +224,40 @@
 .service-detail__section li::before { position: absolute; top: .55em; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--green); content: ""; }
 .service-detail__technology { margin-top: 18px; }
 .service-detail__technology p { max-width: 920px; margin-top: 14px; color: var(--text-soft); font-size: 14px; line-height: 1.7; }
+.service-detail__categories,
+.service-detail__deliverables,
+.service-detail__target,
+.service-detail__process,
+.service-detail__stack {
+  margin-top: 18px;
+  padding: clamp(24px, 3vw, 38px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: linear-gradient(150deg, var(--surface), var(--surface));
+  box-shadow: inset 0 1px var(--border), 0 20px 45px rgba(2, 8, 22, .28);
+}
+.service-detail__categories { margin-top: 100px; }
+.service-detail__categories h2,
+.service-detail__deliverables h2,
+.service-detail__target h2,
+.service-detail__process h2,
+.service-detail__stack h2 { font-size: clamp(26px, 3vw, 38px); line-height: 1.08; letter-spacing: -.05em; }
+.service-detail__category-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
+.service-detail__category { padding: 22px; border: 1px solid var(--border); border-radius: 13px; background: var(--surface-2); }
+.service-detail__category h3, .service-detail__process h3 { color: var(--text); font-size: 18px; line-height: 1.25; letter-spacing: -.03em; }
+.service-detail__category p, .service-detail__process p { margin-top: 8px; color: var(--text-soft); font-size: 14px; line-height: 1.65; }
+.service-detail__deliverables ul,
+.service-detail__target ul,
+.service-detail__stack ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; margin: 22px 0 0; padding: 0; list-style: none; }
+.service-detail__deliverables li,
+.service-detail__target li,
+.service-detail__stack li { position: relative; padding-left: 18px; color: var(--text-soft); font-size: 14px; line-height: 1.55; }
+.service-detail__deliverables li::before,
+.service-detail__target li::before,
+.service-detail__stack li::before { position: absolute; top: .55em; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--green); content: ""; }
+.service-detail__process ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 24px 0 0; padding: 0; list-style: none; counter-reset: web-process; }
+.service-detail__process li { counter-increment: web-process; min-height: 150px; padding: 18px; border: 1px solid var(--border); border-radius: 13px; background: var(--surface-2); }
+.service-detail__process li::before { display: block; margin-bottom: 14px; color: var(--green); content: "0" counter(web-process); font-size: 11px; font-weight: 800; }
 .service-detail__faq { max-width: 920px; margin: 100px auto 0; }
 .service-detail__faq > .section-label { margin-bottom: 15px; }
 .service-detail__faq-list { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
@@ -239,6 +273,12 @@
   .service-detail__hero h1 { font-size: clamp(38px, 10vw, 56px); }
   .service-detail__hero > p:last-of-type { font-size: 14px; }
   .service-detail__sections { grid-template-columns: 1fr; gap: 13px; margin-top: 70px; }
+  .service-detail__categories { margin-top: 70px; }
+  .service-detail__category-grid,
+  .service-detail__deliverables ul,
+  .service-detail__target ul,
+  .service-detail__stack ul,
+  .service-detail__process ol { grid-template-columns: 1fr; }
   .service-detail__faq, .service-detail__cta { margin-top: 72px; }
   .service-detail__cta { flex-direction: column; align-items: flex-start; }
 }

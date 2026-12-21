@@ -1,45 +1,132 @@
 export const services = [
   {
     slug: "web-development",
-    metaTitle: "Web Development Services | VedanAI",
+    metaTitle:
+      "Web Development Services | Custom Websites & Web Apps | VedanAI",
     name: "Web Development",
-    title: "Custom Web Development",
+    title: "Custom Web Development for Businesses That Want to Grow",
     description:
-      "Websites and web applications planned around project requirements, content, users, and the features to be delivered.",
+      "VedanAI builds responsive business websites, e-commerce stores, CMS platforms, and custom web applications with modern frontend and backend technologies.",
     intro:
-      "VedanAI develops websites and web applications with attention to interface structure, responsive behavior, and maintainable implementation. The scope and technology choices depend on the needs of each project.",
+      "Plan and build a website or web application around clear business goals, real users, and maintainable implementation. VedanAI covers the interface, application logic, integrations, and content structure needed for a usable launch.",
     sections: [
       {
-        title: "What web development can include",
+        title: "Web development services",
         items: [
-          "Business websites and landing pages",
-          "Interactive React interfaces and web application features",
-          "Responsive page layouts and reusable components",
-          "Integration with backend services and APIs",
+          "Responsive business and marketing websites",
+          "E-commerce storefronts and product workflows",
+          "CMS platforms with structured content management",
+          "Custom web applications for specific operational needs",
         ],
       },
       {
-        title: "A clear path from brief to build",
+        title: "A practical project process",
         items: [
-          "Discuss project goals, content, users, and requirements",
-          "Plan the page structure and implementation approach",
-          "Develop and review the agreed functionality",
-          "Prepare the website or application for launch",
+          "Requirements, users, content, and success criteria are reviewed",
+          "Pages, components, data, and integrations are planned",
+          "The application is developed and tested in reviewable stages",
+          "The agreed build is prepared and handed over for launch",
         ],
       },
     ],
-    technologyNote:
-      "This website uses React, Vite, JavaScript, and CSS. Technology choices for other projects depend on their requirements.",
-    faqs: [
+    categories: [
       {
-        question: "Can you build a website or a web application?",
-        answer:
-          "Yes. Project scope can range from a business website to an interactive web application, depending on the requirements.",
+        title: "Business Website Development",
+        description:
+          "Structured marketing websites and service pages that present a business clearly across desktop and mobile devices.",
       },
       {
-        question: "Can a project connect to an existing backend?",
+        title: "E-commerce Website Development",
+        description:
+          "Product catalogs, shopping workflows, and checkout integrations developed around the client's catalog, payment, and fulfillment requirements.",
+      },
+      {
+        title: "Custom Web Application Development",
+        description:
+          "Purpose-built interfaces, dashboards, forms, and application logic for workflows that standard website templates cannot handle.",
+      },
+      {
+        title: "CMS Development",
+        description:
+          "Content management systems that help teams publish and organize pages, articles, products, or media with role-appropriate controls.",
+      },
+    ],
+    deliverables: [
+      "Responsive page layouts and reusable interface components",
+      "Navigation, content structure, and accessible form interactions",
+      "Frontend and backend feature implementation",
+      "API and third-party service integrations within the agreed scope",
+      "Testing for core layouts, interactions, and requested workflows",
+      "Build, deployment preparation, and project handover",
+    ],
+    targetClients: [
+      "Local and growing businesses that need a credible web presence",
+      "Online sellers requiring catalog or storefront functionality",
+      "Teams replacing manual workflows with a focused web application",
+      "Organizations that need editors to manage website content independently",
+    ],
+    process: [
+      {
+        title: "Discover",
+        description:
+          "Clarify the audience, business objectives, content, and project requirements.",
+      },
+      {
+        title: "Plan",
+        description:
+          "Define the information architecture, screen flow, integrations, and implementation approach.",
+      },
+      {
+        title: "Build",
+        description:
+          "Develop responsive interfaces and application behavior in staged, reviewable increments.",
+      },
+      {
+        title: "Test and launch",
+        description:
+          "Check agreed workflows, prepare the deployment, and document the handover.",
+      },
+    ],
+    stack: [
+      "React and modern JavaScript for interactive interfaces",
+      "HTML and CSS for semantic, responsive presentation",
+      "Node.js and Express where a custom backend is needed",
+      "REST APIs for application and third-party integrations",
+      "PostgreSQL or another database selected to fit the project",
+      "Vite or a suitable build and deployment setup",
+    ],
+    technologyNote:
+      "Technology is selected for the project rather than added by default. Common choices include React, JavaScript, HTML, CSS, Node.js, Express, REST APIs, and database systems. Existing platforms and infrastructure are considered where integration is required.",
+    faqs: [
+      {
+        question: "Which types of web projects can VedanAI build?",
         answer:
-          "Integration can be discussed during scoping. The available options depend on the existing API and the requested functionality.",
+          "The scope can include business websites, e-commerce stores, CMS platforms, and custom web applications. The exact pages, features, and integrations are confirmed before development.",
+      },
+      {
+        question: "Can you improve or extend an existing website?",
+        answer:
+          "An existing site can be reviewed for the pages or features that need changes. Compatibility, source access, and the current technology stack determine what can be extended.",
+      },
+      {
+        question: "How is the project scope defined?",
+        answer:
+          "The project starts with a review of goals, target users, content, required features, integrations, and delivery constraints. Those findings are used to agree on a practical scope.",
+      },
+      {
+        question: "Will the website work on mobile devices?",
+        answer:
+          "Responsive layout behavior is planned for the agreed breakpoints and devices. Key navigation, content, and interactive elements are tested at relevant viewport sizes.",
+      },
+      {
+        question: "Can a web application connect to an existing system?",
+        answer:
+          "Integration work can be considered when the existing system exposes usable APIs or a documented data exchange method. Authentication and data ownership requirements are reviewed during planning.",
+      },
+      {
+        question: "How long does web development take?",
+        answer:
+          "Timing depends on the number of pages or features, content readiness, integrations, and review cycles. A schedule is estimated after the project requirements are defined.",
       },
     ],
   },

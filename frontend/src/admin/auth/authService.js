@@ -3,6 +3,7 @@ const API_URL = (
 ).replace(/\/$/, '');
 
 const SESSION_FLAG = 'admin_session_active';
+const canUseStorage = typeof sessionStorage !== 'undefined';
 
 /** Sign in — backend sets HttpOnly cookie, we set a sessionStorage flag. */
 export async function login(email, password) {
@@ -19,13 +20,12 @@ export async function login(email, password) {
         throw new Error(data.message || 'Incorrect email or password.');
     }
 
-    // Mark session active — cleared automatically when tab/browser closes
-    sessionStorage.setItem(SESSION_FLAG, '1');
+    if (canUseStorage) sessionStorage.setItem(SESSION_FLAG, '1');
 }
 
 /** Sign out — backend clears the cookie, we clear the flag. */
 export async function logout() {
-    sessionStorage.removeItem(SESSION_FLAG);
+    if (canUseStorage) sessionStorage.removeItem(SESSION_FLAG);
     await fetch(`${API_URL}/api/admin/logout`, {
         method: 'POST',
         credentials: 'include',
@@ -38,5 +38,6 @@ export async function logout() {
  * The HttpOnly cookie is the real auth guard on every API call.
  */
 export function checkSession() {
+    if (!canUseStorage) return false;
     return sessionStorage.getItem(SESSION_FLAG) === '1';
 }

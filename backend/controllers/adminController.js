@@ -4,7 +4,10 @@ import 'dotenv/config';
 
 const COOKIE_NAME = 'admin_token';
 const COOKIE_MAX_AGE = 60 * 60 * 1000; // 1 hour in ms
-const isProd = process.env.NODE_ENV === 'production' || !!process.env.RENDER;
+const isProd = process.env.NODE_ENV === 'production'
+    || !!process.env.RENDER
+    || !!process.env.RAILWAY_ENVIRONMENT
+    || process.env.PORT === '10000'; // Render default port
 
 export async function adminLogin(req, res) {
     const { email, password } = req.body ?? {};

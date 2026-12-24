@@ -3,12 +3,13 @@ import { LoginPage } from './auth/LoginPage';
 import { AdminApp } from './AdminApp';
 import { login, logout, checkSession } from './auth/authService';
 
-const SESSION_MS = 60 * 60 * 1000;       // 1 hour
-const WARN_MS    = 55 * 60 * 1000;       // warn at 55 min
+const SESSION_MS = 60 * 60 * 1000;
+const WARN_MS    = 55 * 60 * 1000;
 
 export function AdminPanel() {
-    const [authed, setAuthed]   = useState(null); // null = checking
-    const [warning, setWarning] = useState(false);
+    const [mounted, setMounted]   = useState(false);
+    const [authed, setAuthed]     = useState(false);
+    const [warning, setWarning]   = useState(false);
     const logoutTimer = useRef(null);
     const warnTimer   = useRef(null);
 
@@ -19,7 +20,7 @@ export function AdminPanel() {
 
     const startTimers = () => {
         clearTimers();
-        warnTimer.current   = setTimeout(() => setWarning(true),  WARN_MS);
+        warnTimer.current   = setTimeout(() => setWarning(true), WARN_MS);
         logoutTimer.current = setTimeout(() => handleLogout(true), SESSION_MS);
     };
 
@@ -35,31 +36,29 @@ export function AdminPanel() {
         await logout();
         setAuthed(false);
         setWarning(false);
-        if (expired) {
-            alert('Your session has expired. Please log in again.');
-        }
+        if (expired) alert('Your session has expired. Please log in again.');
     };
 
-    // On mount, check session flag synchronously — no network request, no 401s
+    // Only runs on the client — avoids SSR/hydration mismatch
     useEffect(() => {
         const valid = checkSession();
         setAuthed(valid);
         if (valid) startTimers();
+        setMounted(true);
         return clearTimers;
     }, []);
 
-    if (authed === null) return null; // brief loading state
+    // Render nothing during SSR and before client mount to prevent hydration mismatch
+    if (!mounted) return null;
 
     return authed ? (
         <>
             {warning && (
-                <div
-                    style={{
-                        position: 'fixed', top: 0, left: 0, right: 0, zIndex: 9999,
-                        background: '#f7b924', color: '#3b2f00',
-                        textAlign: 'center', padding: '10px 16px', fontSize: 13, fontWeight: 600,
-                    }}
-                >
+                <div style={{
+                    position: 'fixed', top: 0, left: 0, right: 0, zIndex: 9999,
+                    background: '#f7b924', color: '#3b2f00',
+                    textAlign: 'center', padding: '10px 16px', fontSize: 13, fontWeight: 600,
+                }}>
                     Your session will expire in 5 minutes.{' '}
                     <button
                         onClick={() => { setWarning(false); startTimers(); }}

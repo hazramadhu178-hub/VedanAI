@@ -13,10 +13,16 @@ const app = express();
 const port = Number(process.env.PORT) || 5001;
 
 app.use(cors({
-    origin: [
-        "https://vedanai.pages.dev",
-        "http://localhost:5173",
-    ],
+    origin: (origin, callback) => {
+        const allowed = [
+            process.env.FRONTEND_URL,
+            "https://vedanai.pages.dev",
+            "http://localhost:5173",
+        ].filter(Boolean);
+        // Allow requests with no origin (mobile apps, curl, Postman)
+        if (!origin || allowed.includes(origin)) return callback(null, true);
+        callback(new Error(`CORS: origin ${origin} not allowed`));
+    },
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
     credentials: true,

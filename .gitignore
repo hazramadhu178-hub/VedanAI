@@ -30,6 +30,7 @@ pnpm-debug.log*
 Thumbs.db
 
 # Local tools and caches
+.amazonq/
 .nobubble-review/
 .cache/
 **/.vercel/

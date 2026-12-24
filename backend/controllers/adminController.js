@@ -4,10 +4,7 @@ import 'dotenv/config';
 
 const COOKIE_NAME = 'admin_token';
 const COOKIE_MAX_AGE = 60 * 60 * 1000; // 1 hour in ms
-const isProd = process.env.NODE_ENV === 'production'
-    || !!process.env.RENDER
-    || !!process.env.RAILWAY_ENVIRONMENT
-    || process.env.PORT === '10000'; // Render default port
+const isLocal = process.env.NODE_ENV === 'development' || (!process.env.NODE_ENV && process.env.PORT === '5001');
 
 export async function adminLogin(req, res) {
     const { email, password } = req.body ?? {};
@@ -32,8 +29,8 @@ export async function adminLogin(req, res) {
 
     res.cookie(COOKIE_NAME, token, {
         httpOnly: true,
-        secure: isProd,
-        sameSite: isProd ? 'none' : 'lax',
+        secure: !isLocal,
+        sameSite: isLocal ? 'lax' : 'none',
         maxAge: COOKIE_MAX_AGE,
     });
 
@@ -47,8 +44,8 @@ export function adminMe(req, res) {
 export function adminLogout(req, res) {
     res.clearCookie(COOKIE_NAME, {
         httpOnly: true,
-        secure: isProd,
-        sameSite: isProd ? 'none' : 'lax',
+        secure: !isLocal,
+        sameSite: isLocal ? 'lax' : 'none',
     });
     res.json({ success: true });
 }

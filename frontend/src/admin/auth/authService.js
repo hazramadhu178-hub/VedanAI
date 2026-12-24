@@ -2,7 +2,9 @@ const API_URL = (
     import.meta.env.VITE_API_URL || 'https://vedanai-backend.onrender.com'
 ).replace(/\/$/, '');
 
-/** Sign in — backend sets HttpOnly cookie on success. */
+const SESSION_FLAG = 'admin_session_active';
+
+/** Sign in — backend sets HttpOnly cookie, we set a sessionStorage flag. */
 export async function login(email, password) {
     const res = await fetch(`${API_URL}/api/admin/login`, {
         method: 'POST',
@@ -16,10 +18,14 @@ export async function login(email, password) {
     if (!res.ok) {
         throw new Error(data.message || 'Incorrect email or password.');
     }
+
+    // Mark session active — cleared automatically when tab/browser closes
+    sessionStorage.setItem(SESSION_FLAG, '1');
 }
 
-/** Sign out — backend clears the cookie. */
+/** Sign out — backend clears the cookie, we clear the flag. */
 export async function logout() {
+    sessionStorage.removeItem(SESSION_FLAG);
     await fetch(`${API_URL}/api/admin/logout`, {
         method: 'POST',
         credentials: 'include',
@@ -27,17 +33,10 @@ export async function logout() {
 }
 
 /**
- * Check if the session cookie is still valid.
- * Uses a dedicated lightweight endpoint — no noisy 401s on /api/users.
+ * Returns true if the session flag is set.
+ * No network request — avoids noisy 401s in the console on page load.
+ * The HttpOnly cookie is the real auth guard on every API call.
  */
-export async function checkSession() {
-    try {
-        const res = await fetch(`${API_URL}/api/admin/me`, {
-            method: 'GET',
-            credentials: 'include',
-        });
-        return res.ok;
-    } catch {
-        return false;
-    }
+export function checkSession() {
+    return sessionStorage.getItem(SESSION_FLAG) === '1';
 }

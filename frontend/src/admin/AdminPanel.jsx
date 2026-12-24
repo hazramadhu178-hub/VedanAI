@@ -40,12 +40,11 @@ export function AdminPanel() {
         }
     };
 
-    // On mount, verify if an existing cookie session is still valid
+    // On mount, check session flag synchronously — no network request, no 401s
     useEffect(() => {
-        checkSession().then((valid) => {
-            setAuthed(valid);
-            if (valid) startTimers();
-        });
+        const valid = checkSession();
+        setAuthed(valid);
+        if (valid) startTimers();
         return clearTimers;
     }, []);
 

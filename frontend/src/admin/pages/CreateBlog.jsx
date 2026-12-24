@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowLeft, PenLine, CheckCircle2 } from 'lucide-react';
 import { useAdmin } from '../context/AdminContext';
+import { createPost } from '../../services/api';
 
 const inputCls =
   'w-full px-3.5 py-2 rounded-[4px] border border-gray-300 text-[13px] text-[#495057] focus:border-[#3f6ad8] focus:ring-2 focus:ring-[#3f6ad8]/15 outline-none';
@@ -8,16 +9,25 @@ const inputCls =
 export default function CreateBlog() {
   const { navigate, showToast } = useAdmin();
 
-  const [title, setTitle] = useState('Introducing the new Architect sidebar');
-  const [content, setContent] = useState(
-    'We have streamlined the navigation into focused sections: Dashboard, Users, Messages and Settings. This keeps the workspace clean while making the most common tasks one click away...'
-  );
+  const [title, setTitle] = useState('');
+  const [content, setContent] = useState('');
   const [published, setPublished] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    setPublished(true);
-    showToast('Blog Published', `"${title}" is now live on the company blog.`);
+    setLoading(true);
+    try {
+      await createPost({ title, content });
+      setPublished(true);
+      showToast('Blog Published', `"${title}" is now live on the company blog.`);
+      setTitle('');
+      setContent('');
+    } catch (err) {
+      showToast('Error', err.message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -71,9 +81,10 @@ export default function CreateBlog() {
             <div className="pt-2 flex items-center gap-3">
               <button
                 type="submit"
-                className="px-4 py-2 rounded-[4px] bg-[#3ac47d] hover:bg-[#2fae6d] text-white text-[13px] font-medium cursor-pointer"
+                disabled={loading}
+                className="px-4 py-2 rounded-[4px] bg-[#3ac47d] hover:bg-[#2fae6d] text-white text-[13px] font-medium cursor-pointer disabled:opacity-60"
               >
-                Publish Post
+                {loading ? 'Publishing...' : 'Publish Post'}
               </button>
               {published && (
                 <span className="flex items-center gap-1.5 text-[12.5px] text-[#3ac47d] font-medium">

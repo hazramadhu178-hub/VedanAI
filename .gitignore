@@ -1,35 +1,67 @@
-# Dependencies
+# ── Dependencies ──────────────────────────────────────────────────────────────
 **/node_modules/
 
-# Production builds and generated output
-**/dist/
-**/build/
-**/coverage/
-
-# Environment files
+# ── Environment & Secrets (NEVER commit these) ────────────────────────────────
 **/.env
 **/.env.*
 !**/.env.example
 
-# Logs
+# Specific secret files (extra safety net)
+backend/.env
+frontend/.env
+frontend/.env.development.local
+frontend/.env.production.local
+frontend/.env.local
+frontend/.env.test.local
+
+# ── Production builds & generated output ──────────────────────────────────────
+**/dist/
+**/build/
+**/coverage/
+**/out/
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+lerna-debug.log*
+frontend/vite_check.log
 
-# Runtime and process files
+# ── Runtime & process files ───────────────────────────────────────────────────
 *.pid
 *.seed
+*.pid.lock
 
-# Editor and OS files
+# ── Database ──────────────────────────────────────────────────────────────────
+# Do NOT ignore schema/seed/migrations — those are safe to commit
+# Only ignore local DB dumps or exports
+*.sql.bak
+*.dump
+
+# ── SSL / Certificates / Keys ─────────────────────────────────────────────────
+*.pem
+*.key
+*.cert
+*.crt
+*.p12
+*.pfx
+
+# ── Editor & OS files ─────────────────────────────────────────────────────────
 .vscode/*
 !.vscode/extensions.json
 .idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
 .DS_Store
 Thumbs.db
+desktop.ini
 
-# Local tools and caches
+# ── Local tools & caches ──────────────────────────────────────────────────────
 .amazonq/
 .nobubble-review/
 .cache/
@@ -38,3 +70,10 @@ Thumbs.db
 **/.vite/
 **/.parcel-cache/
 *.tsbuildinfo
+
+# ── Cloudflare / Deployment ───────────────────────────────────────────────────
+.wrangler/
+.dev.vars
+
+# ── Misc ──────────────────────────────────────────────────────────────────────
+*.local

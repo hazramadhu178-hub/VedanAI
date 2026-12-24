@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowLeft, FolderPlus, CalendarClock, Save, CheckCircle2 } from 'lucide-react';
 import { useAdmin } from '../context/AdminContext';
+import { createProject } from '../../services/api';
 
 const inputCls =
   'w-full px-3.5 py-2 rounded-[4px] border border-gray-300 text-[13px] text-[#495057] focus:border-[#3f6ad8] focus:ring-2 focus:ring-[#3f6ad8]/15 outline-none';
@@ -8,17 +9,27 @@ const inputCls =
 export default function AddProject() {
   const { navigate, showToast } = useAdmin();
 
-  const [name, setName] = useState('Q4 Analytics Rollout');
-  const [description, setDescription] = useState(
-    'Roll out the redesigned analytics dashboard to all enterprise workspaces...'
-  );
-  const [due, setDue] = useState('2026-12-15');
+  const [name, setName] = useState('');
+  const [description, setDescription] = useState('');
+  const [due, setDue] = useState('');
   const [created, setCreated] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    setCreated(true);
-    showToast('Project Created', `"${name}" workspace is ready.`);
+    setLoading(true);
+    try {
+      await createProject({ name, description, due_date: due || null });
+      setCreated(true);
+      showToast('Project Created', `"${name}" workspace is ready.`);
+      setName('');
+      setDescription('');
+      setDue('');
+    } catch (err) {
+      showToast('Error', err.message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -93,9 +104,10 @@ export default function AddProject() {
             <div className="pt-2 flex items-center gap-3">
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-[4px] bg-[#3f6ad8] hover:bg-[#2b55c4] text-white text-[13px] font-medium cursor-pointer"
+                disabled={loading}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-[4px] bg-[#3f6ad8] hover:bg-[#2b55c4] text-white text-[13px] font-medium cursor-pointer disabled:opacity-60"
               >
-                <Save className="w-3.5 h-3.5" /> Create Project
+                <Save className="w-3.5 h-3.5" /> {loading ? 'Creating...' : 'Create Project'}
               </button>
               {created && (
                 <span className="flex items-center gap-1.5 text-[12.5px] text-[#3ac47d] font-medium">

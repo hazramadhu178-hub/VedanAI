@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Eye, EyeOff, Loader2, AlertCircle } from 'lucide-react';
 import '../admin.css';
 import forestIllustration from '../assets/login-forest.jpg';
-import { login } from './authService';
 
 const isValidEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
 
@@ -30,8 +29,7 @@ export const LoginPage = ({ onLogin }) => {
     if (!validate()) return;
     setLoading(true);
     try {
-      const token = await login(email, password);
-      onLogin(token, remember);
+      await onLogin(email, password);
     } catch (err) {
       setFormError(err?.message || 'Something went wrong. Please try again.');
     } finally {

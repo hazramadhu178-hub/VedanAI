@@ -1,8 +1,13 @@
 import express from "express";
 import cors from "cors";
+import cookieParser from "cookie-parser";
 import 'dotenv/config';
 import contactRoutes from "./routes/contact.js";
 import adminRoutes from "./routes/admin.js";
+import userRoutes from "./routes/users.js";
+import blogRoutes from "./routes/blog.js";
+import projectRoutes from "./routes/projects.js";
+import pool from "./config/db.js";
 
 const app = express();
 const port = Number(process.env.PORT) || 5001;
@@ -12,15 +17,24 @@ app.use(cors({
         "https://vedanai.pages.dev",
         "http://localhost:5173",
     ],
-    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"]
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: true,
 }));
 
 app.use(express.json());
+app.use(cookieParser());
 
-app.use("/api/contact", contactRoutes);
-app.use("/api/admin", adminRoutes);
+app.use("/api/contact",  contactRoutes);
+app.use("/api/admin",    adminRoutes);
+app.use("/api/users",    userRoutes);
+app.use("/api/blog",     blogRoutes);
+app.use("/api/projects", projectRoutes);
+
+pool.getConnection()
+    .then(conn => { console.log("MySQL connected."); conn.release(); })
+    .catch(err => console.error("MySQL connection failed:", err.message));
 
 app.listen(port, () => {
-    console.log(`Contact API listening on port ${port}`);
+    console.log(`VedanAI API listening on port ${port}`);
 });

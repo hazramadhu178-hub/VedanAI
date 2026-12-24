@@ -13,9 +13,9 @@ import {
   MessageSquare,
 } from 'lucide-react';
 import { useAdmin } from '../context/AdminContext';
-import { SEED_USERS, USER_ROLES, USER_STATUSES } from '../data/usersData';
+import { USER_ROLES, USER_STATUSES } from '../data/usersData';
+import { fetchUsers, createUser, updateUser, deleteUser } from '../../services/api';
 
-const STORAGE_KEY = 'admin-users';
 const PAGE_SIZE = 6;
 
 const ROLE_STYLES = {
@@ -41,20 +41,11 @@ const initials = (name) =>
     .join('');
 
 const formatDate = (iso) =>
-  new Date(iso + 'T00:00:00').toLocaleDateString(undefined, {
+  iso ? new Date(iso + 'T00:00:00').toLocaleDateString(undefined, {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
-  });
-
-const loadUsers = () => {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : SEED_USERS;
-  } catch {
-    return SEED_USERS;
-  }
-};
+  }) : '—';
 
 const inputCls =
   'w-full h-[38px] px-3 rounded-[4px] border border-[#ced4da] text-[13px] text-[#495057] placeholder-[#adb5bd] outline-none focus:border-[#3f6ad8] focus:ring-2 focus:ring-[#3f6ad8]/15 bg-white';
@@ -84,7 +75,8 @@ function Avatar({ user, size = 38 }) {
 export default function Users() {
   const { showToast, profile } = useAdmin();
 
-  const [users, setUsers] = useState(loadUsers);
+  const [users, setUsers] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState('');
   const [roleFilter, setRoleFilter] = useState('all');
   const [statusFilter, setStatusFilter] = useState('all');
@@ -96,12 +88,11 @@ export default function Users() {
   const [toDelete, setToDelete] = useState(null);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(users));
-    } catch {
-      /* storage unavailable */
-    }
-  }, [users]);
+    fetchUsers()
+      .then(setUsers)
+      .catch((err) => showToast('Error', err.message))
+      .finally(() => setLoading(false));
+  }, []);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -119,40 +110,33 @@ export default function Users() {
 
   const stats = [
     { label: 'Total users', value: users.length, Icon: UsersIcon, tone: 'text-[#3f6ad8] bg-[#3f6ad8]/10' },
-    {
-      label: 'Active',
-      value: users.filter((u) => u.status === 'active').length,
-      Icon: UserCheck,
-      tone: 'text-[#3ac47d] bg-[#3ac47d]/10',
-    },
-    {
-      label: 'Admins',
-      value: users.filter((u) => u.role === 'Admin').length,
-      Icon: ShieldCheck,
-      tone: 'text-[#683f76] bg-[#683f76]/10',
-    },
-    {
-      label: 'Suspended',
-      value: users.filter((u) => u.status === 'suspended').length,
-      Icon: UserX,
-      tone: 'text-[#d92550] bg-[#d92550]/10',
-    },
+    { label: 'Active', value: users.filter((u) => u.status === 'active').length, Icon: UserCheck, tone: 'text-[#3ac47d] bg-[#3ac47d]/10' },
+    { label: 'Admins', value: users.filter((u) => u.role === 'Admin').length, Icon: ShieldCheck, tone: 'text-[#683f76] bg-[#683f76]/10' },
+    { label: 'Suspended', value: users.filter((u) => u.status === 'suspended').length, Icon: UserX, tone: 'text-[#d92550] bg-[#d92550]/10' },
   ];
 
-  const updateUser = (id, patch) =>
-    setUsers((prev) => prev.map((u) => (u.id === id ? { ...u, ...patch } : u)));
-
-  const cycleStatus = (u) => {
+  const cycleStatus = async (u) => {
     const next = u.status === 'active' ? 'suspended' : 'active';
-    updateUser(u.id, { status: next });
-    showToast('Status updated', `${u.name} is now ${next}.`);
+    try {
+      const updated = await updateUser(u.id, { status: next });
+      setUsers((prev) => prev.map((x) => (x.id === updated.id ? updated : x)));
+      showToast('Status updated', `${u.name} is now ${next}.`);
+    } catch (err) {
+      showToast('Error', err.message);
+    }
   };
 
-  const confirmDelete = () => {
+  const confirmDelete = async () => {
     if (!toDelete) return;
-    setUsers((prev) => prev.filter((u) => u.id !== toDelete.id));
-    showToast('User removed', `${toDelete.name} was deleted.`);
-    setToDelete(null);
+    try {
+      await deleteUser(toDelete.id);
+      setUsers((prev) => prev.filter((u) => u.id !== toDelete.id));
+      showToast('User removed', `${toDelete.name} was deleted.`);
+    } catch (err) {
+      showToast('Error', err.message);
+    } finally {
+      setToDelete(null);
+    }
   };
 
   const openAdd = () => {
@@ -161,27 +145,21 @@ export default function Users() {
     setAddOpen(true);
   };
 
-  const submitAdd = (e) => {
+  const submitAdd = async (e) => {
     e.preventDefault();
     const name = form.name.trim();
     const email = form.email.trim().toLowerCase();
     if (name.length < 2) return setFormError('Please enter the full name.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setFormError('Please enter a valid email address.');
-    if (users.some((u) => u.email.toLowerCase() === email))
-      return setFormError('A user with this email already exists.');
-
-    const user = {
-      id: 'u' + Date.now().toString(36),
-      name,
-      email,
-      role: form.role,
-      status: 'pending',
-      joined: new Date().toISOString().slice(0, 10),
-    };
-    setUsers((prev) => [user, ...prev]);
-    setAddOpen(false);
-    setPage(1);
-    showToast('User invited', `${name} was added as ${form.role}.`);
+    try {
+      const user = await createUser({ name, email, role: form.role });
+      setUsers((prev) => [user, ...prev]);
+      setAddOpen(false);
+      setPage(1);
+      showToast('User invited', `${name} was added as ${form.role}.`);
+    } catch (err) {
+      setFormError(err.message);
+    }
   };
 
   return (
@@ -312,9 +290,14 @@ export default function Users() {
                       <td className="py-3 px-5">
                         <select
                           value={u.role}
-                          onChange={(e) => {
-                            updateUser(u.id, { role: e.target.value });
-                            showToast('Role updated', `${u.name} is now ${e.target.value}.`);
+                          onChange={async (e) => {
+                            try {
+                              const updated = await updateUser(u.id, { role: e.target.value });
+                              setUsers((prev) => prev.map((x) => (x.id === updated.id ? updated : x)));
+                              showToast('Role updated', `${u.name} is now ${e.target.value}.`);
+                            } catch (err) {
+                              showToast('Error', err.message);
+                            }
                           }}
                           aria-label={`Role for ${u.name}`}
                           className={`text-[12px] font-semibold px-2 py-1 rounded outline-none cursor-pointer border-0 ${ROLE_STYLES[u.role]}`}

@@ -10,8 +10,8 @@ import { isSignedIn, startSession, endSession } from './auth/authService';
  */
 export function AdminPanel() {
   const [authed, setAuthed] = useState(isSignedIn);
-  const handleLogin = (remember) => {
-    startSession(remember);
+  const handleLogin = (token, remember) => {
+    startSession(token, remember);
     setAuthed(true);
   };
   const handleLogout = () => {

@@ -43,16 +43,32 @@ frontend/src/admin/
 - `AdminPanel.jsx` handles the login gate and displays the admin application after authentication.
 - `AdminApp.jsx` provides the layout shell and page routing.
 - `pages/` contains Dashboard, Users, Messages, Settings, CreateBlog, and AddProject.
-- `auth/` contains login and demo authentication helpers.
+- `auth/` contains `LoginPage.jsx` (login form) and `authService.js` (JWT storage and API calls).
 - `layouts/`, `components/`, `context/`, `config/`, and `data/` contain the shared UI and application state.
 
-### Demo Login
+### Authentication
 
+The admin panel uses real JWT authentication backed by the Express API.
 
+- Login posts credentials to `POST /api/admin/login` on the backend.
+- On success, a signed JWT is stored in `localStorage` (remember me) or `sessionStorage`.
+- The token is validated client-side on page load by checking its `exp` claim.
+- Admin credentials and JWT config are set via environment variables in `backend/.env`:
 
-This login is for demonstration only and provides no real security. Replace the functions in
-`frontend/src/admin/auth/authService.js` with API calls and use server-managed sessions or secure
-tokens for production.
+```env
+ADMIN_EMAIL=admin@vedanai.com
+ADMIN_PASSWORD_HASH=<bcrypt hash>
+JWT_SECRET=<random secret>
+JWT_EXPIRES_IN=7d
+```
+
+To change the admin password, generate a new bcrypt hash:
+
+```bash
+node -e "const b = require('bcryptjs'); console.log(b.hashSync('YourNewPassword', 12));"
+```
+
+Then update `ADMIN_PASSWORD_HASH` in `backend/.env`.
 
 ### Adding an Admin Page
 

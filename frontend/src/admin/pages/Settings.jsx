@@ -314,38 +314,55 @@ export default function Settings() {
           </div>
         </Section>
 
-        {/* Security */}
+        {/* Security — password change is UI-only; wire savePassword to POST /api/admin/change-password when ready */}
         <Section icon={Lock} title="Security" description="Change your password.">
           <form onSubmit={savePassword} noValidate className="space-y-4">
-            {[
-              { key: 'current', label: 'Current password', auto: 'current-password' },
-              { key: 'next', label: 'New password', auto: 'new-password' },
-              { key: 'confirm', label: 'Confirm new password', auto: 'new-password' },
-            ].map((f) => (
-              <div key={f.key}>
-                <label className="block text-[12px] font-semibold text-[#495057] mb-1">{f.label}</label>
-                <div className="relative">
-                  <input
-                    type={showPw ? 'text' : 'password'}
-                    value={pw[f.key]}
-                    onChange={(e) => setPw({ ...pw, [f.key]: e.target.value })}
-                    autoComplete={f.auto}
-                    className={`${inputCls} pr-10 ${pwErrors[f.key] ? badBorder : okBorder}`}
-                  />
-                  {f.key === 'current' && (
-                    <button
-                      type="button"
-                      onClick={() => setShowPw((v) => !v)}
-                      aria-label={showPw ? 'Hide passwords' : 'Show passwords'}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#adb5bd] hover:text-[#495057] cursor-pointer"
-                    >
-                      {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                    </button>
-                  )}
-                </div>
-                <Err text={pwErrors[f.key]} />
+            <div>
+              <label className="block text-[12px] font-semibold text-[#495057] mb-1">Current password</label>
+              <div className="relative">
+                <input
+                  type={showPw ? 'text' : 'password'}
+                  value={pw.current}
+                  onChange={(e) => setPw({ ...pw, current: e.target.value })}
+                  autoComplete="current-password"
+                  className={`${inputCls} pr-10 ${pwErrors.current ? badBorder : okBorder}`}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPw((v) => !v)}
+                  aria-label={showPw ? 'Hide passwords' : 'Show passwords'}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#adb5bd] hover:text-[#495057] cursor-pointer"
+                >
+                  {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
               </div>
-            ))}
+              <Err text={pwErrors.current} />
+            </div>
+
+            <div>
+              <label className="block text-[12px] font-semibold text-[#495057] mb-1">New password</label>
+              <input
+                type={showPw ? 'text' : 'password'}
+                value={pw.next}
+                onChange={(e) => setPw({ ...pw, next: e.target.value })}
+                autoComplete="new-password"
+                className={`${inputCls} ${pwErrors.next ? badBorder : okBorder}`}
+              />
+              <Err text={pwErrors.next} />
+            </div>
+
+            <div>
+              <label className="block text-[12px] font-semibold text-[#495057] mb-1">Confirm new password</label>
+              <input
+                type={showPw ? 'text' : 'password'}
+                value={pw.confirm}
+                onChange={(e) => setPw({ ...pw, confirm: e.target.value })}
+                autoComplete="new-password"
+                className={`${inputCls} ${pwErrors.confirm ? badBorder : okBorder}`}
+              />
+              <Err text={pwErrors.confirm} />
+            </div>
+
             <button
               type="submit"
               className="h-[36px] px-4 rounded-[4px] bg-[#343a40] hover:bg-[#23272b] text-white text-[12.5px] font-medium cursor-pointer"

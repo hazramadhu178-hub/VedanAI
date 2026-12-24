@@ -25,7 +25,7 @@ CREATE TABLE IF NOT EXISTS users (
   role       ENUM('Admin','Editor','Viewer') NOT NULL DEFAULT 'Viewer',
   status     ENUM('active','pending','suspended') NOT NULL DEFAULT 'pending',
   avatar     VARCHAR(500) DEFAULT NULL,
-  joined     DATE         NOT NULL DEFAULT (CURDATE()),
+  joined DATE NOT NULL DEFAULT (CURRENT_DATE()),
   created_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 

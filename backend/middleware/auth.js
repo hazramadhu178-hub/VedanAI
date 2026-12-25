@@ -1,7 +1,8 @@
 import jwt from 'jsonwebtoken';
 
 export function authMiddleware(req, res, next) {
-    const token = req.cookies?.admin_token ?? null;
+    const header = req.headers.authorization ?? '';
+    const token = header.startsWith('Bearer ') ? header.slice(7) : null;
 
     if (!token) {
         return res.status(401).json({ message: 'Authentication required.' });

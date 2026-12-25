@@ -31,9 +31,9 @@ export function AdminPanel() {
         startTimers();
     };
 
-    const handleLogout = async (expired = false) => {
+    const handleLogout = (expired = false) => {
         clearTimers();
-        await logout();
+        logout();
         setAuthed(false);
         setWarning(false);
         if (expired) alert('Your session has expired. Please log in again.');

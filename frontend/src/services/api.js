@@ -51,13 +51,19 @@ export const submitContact = async (formData, source) => {
     return result;
 };
 
-// ── Admin helpers (cookie-based auth) ─────────────────────────────────────────
+// ── Admin helpers (Bearer token auth) ────────────────────────────────────────
+
+import { getToken } from '../admin/auth/authService';
 
 async function adminFetch(path, options = {}) {
+    const token = getToken();
     const res = await fetch(`${API_URL}${path}`, {
         ...options,
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json', ...(options.headers ?? {}) },
+        headers: {
+            'Content-Type': 'application/json',
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+            ...(options.headers ?? {}),
+        },
     });
     const text = await res.text();
     const data = text ? JSON.parse(text) : {};
